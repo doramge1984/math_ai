@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI × 수학 × 마케팅 · 데이터로 설득하는 문과형 마케터 되기</title>
+<style>
+:root{
+  --eye:#3b6ef5; --eye-soft:#e8efff;
+  --brain:#f39a2b; --brain-soft:#fff2e0;
+  --judge:#12a594; --judge-soft:#e0f5f1;
+  --mkt:#8b5cf6; --mkt-soft:#f0eaff;
+  --ink:#1b2536; --ink2:#4a5568; --muted:#8a94a6;
+  --bg:#f6f8fc; --card:#ffffff; --line:#e5e9f2;
+  --shadow:0 6px 24px rgba(27,37,54,.08);
+  --shadow-lg:0 14px 44px rgba(27,37,54,.14);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{line-height:1.3; margin:0}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1160px; margin:0 auto; padding:0 12px}
+
+/* ===== Top nav ===== */
+.topbar{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.9);
+  backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.topbar .row{display:flex; align-items:center; gap:14px; height:60px}
+.brand{font-weight:800; font-size:15px; letter-spacing:-.3px; white-space:nowrap}
+.brand span{color:var(--eye)}
+.navlinks{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
+.navlinks a{font-size:13px; font-weight:600; color:var(--ink2); text-decoration:none;
+  padding:7px 11px; border-radius:999px; transition:.15s}
+.navlinks a:hover{background:var(--eye-soft); color:var(--eye)}
+section[data-tab]{display:none}
+.navlinks a.tab-active{background:var(--eye);color:#fff}
+.navlinks a.tab-active:hover{background:var(--eye);color:#fff}
+@media(max-width:760px){.topbar .row{height:auto;padding:8px 0;flex-wrap:wrap} .navlinks{gap:5px}}
+
+/* ===== Hero ===== */
+.hero{position:relative; overflow:hidden; color:#fff;
+  background:linear-gradient(135deg,#26346b 0%,#3b6ef5 55%,#12a594 130%); padding:74px 0 84px}
+.hero:before{content:""; position:absolute; inset:0; opacity:.5;
+  background:radial-gradient(600px 300px at 82% 12%,rgba(255,255,255,.22),transparent),
+             radial-gradient(500px 280px at 8% 90%,rgba(18,165,148,.5),transparent)}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-block; font-size:13px; font-weight:700; letter-spacing:1px;
+  background:rgba(255,255,255,.18); padding:6px 14px; border-radius:999px; margin-bottom:20px}
+.hero h1{font-size:clamp(28px,5vw,46px); font-weight:900; letter-spacing:-1px; margin-bottom:16px}
+.hero .sub{font-size:clamp(15px,2.4vw,19px); max-width:640px; opacity:.94; margin-bottom:10px}
+.hero .meta{font-size:14px; opacity:.8; margin-top:22px}
+
+/* ===== 3 keys ===== */
+.keys{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px}
+.key{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+  border-radius:16px; padding:20px; backdrop-filter:blur(4px)}
+.key .ic{font-size:30px}
+.key h3{font-size:17px; margin:8px 0 4px}
+.key .k{font-size:13px; font-weight:700; opacity:.85}
+.key p{font-size:13.5px; opacity:.9; margin:8px 0 0}
+@media(max-width:760px){.keys{grid-template-columns:1fr}}
+
+/* ===== Section ===== */
+section.lesson{padding:96px 0; border-bottom:1px solid var(--line)}
+/* 내용이 바뀔 때 5줄 이상 여백 */
+.lesson .wrap > .card,
+.lesson .wrap > .lab,
+.lesson .wrap > .takeaway,
+.lesson .wrap > .trend{margin-top:145px}
+.lesson-head{display:flex; align-items:flex-start; gap:16px; margin-bottom:8px}
+.badge{flex:none; width:64px; height:64px; border-radius:16px; display:grid; place-items:center;
+  font-weight:900; font-size:15px; color:#fff; text-align:center; line-height:1.1; box-shadow:var(--shadow)}
+.lesson h2{font-size:clamp(22px,3.4vw,30px); font-weight:850; letter-spacing:-.6px}
+.lesson .tagline{color:var(--muted); font-weight:600; font-size:14px; margin-top:4px}
+.goal{border-left:4px solid var(--eye); background:var(--card); padding:14px 18px; border-radius:0 12px 12px 0;
+  box-shadow:var(--shadow); margin:22px 0 30px; font-size:15px}
+.goal>b:first-child{display:block; font-size:12.5px; letter-spacing:.5px; color:var(--muted); margin-bottom:3px; font-weight:800}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px; box-shadow:var(--shadow); margin:20px 0}
+.card h3{font-size:19px; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:9px}
+.card h3 .em{font-size:22px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.mathbox{font-size:20px; text-align:center; background:#0f1830; color:#eaf0ff; padding:16px;
+  border-radius:12px; font-family:'Cambria Math',Georgia,serif; letter-spacing:.5px; margin:8px 0}
+.mathbox small{display:block; font-size:12.5px; opacity:.7; margin-top:6px; font-family:inherit; letter-spacing:0}
+.rad{border-top:1.6px solid currentColor; padding:2px 6px 0 2px; margin-left:1px}
+.mkt-link{background:#f2ecff;border-left:4px solid #8b5cf6;border-radius:0 10px 10px 0;padding:11px 15px;font-size:14.5px;margin-top:14px;line-height:1.7}
+.mkt-link b{color:#7c3aed}
+.prompt{background:#0f1830;color:#dfe7ff;border-radius:12px;padding:14px 44px 14px 16px;margin:12px 0;font-size:14.5px;line-height:1.7;position:relative}
+.prompt .plevel{display:inline-block;font-size:12.5px;font-weight:800;color:#7CFFB2;margin-bottom:6px}
+.prompt .pcopy{position:absolute;top:12px;right:12px;background:#2b3a63;color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.prompt .pcopy:hover{background:#3b6ef5}
+.prompt .ptext{display:block;color:#eaf0ff}
+.bzgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:300px;margin:0 auto}
+.bzc{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;transition:opacity .15s}
+.pill{display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin:2px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0}
+
+/* teacher note */
+.tnote{display:block; margin:14px 0 4px; border-radius:12px; overflow:hidden; border:1px solid var(--line)}
+.tnote .tn-h{background:var(--brain-soft); color:#a5641b; font-weight:800; font-size:13px;
+  padding:8px 14px; display:flex; align-items:center; gap:7px}
+.tnote .tn-b{padding:12px 16px; font-size:14px; background:#fffdf8}
+.tnote .tn-b p:last-child{margin-bottom:0}
+
+/* interactive shells */
+.lab{background:linear-gradient(180deg,#fbfcff,#f2f6ff); border:1px solid var(--line);
+  border-radius:16px; padding:22px; margin:18px 0}
+.lab-tag{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800;
+  color:var(--eye); background:var(--eye-soft); padding:4px 12px; border-radius:999px; margin-bottom:14px}
+.btn{border:none; border-radius:10px; padding:9px 16px; font-weight:700; font-size:14px; cursor:pointer;
+  background:var(--eye); color:#fff; transition:.15s; font-family:inherit}
+.btn:hover{filter:brightness(1.06); transform:translateY(-1px)}
+.btn.ghost{background:#fff; color:var(--ink2); border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px; font-size:13px}
+input[type=range]{width:100%; accent-color:var(--eye)}
+input[type=number]{font-family:inherit; font-size:15px; padding:8px 10px; border:1.5px solid var(--line);
+  border-radius:9px; width:100%}
+table.data{width:100%; border-collapse:collapse; font-size:14px}
+table.data th,table.data td{border:1px solid var(--line); padding:9px 10px; text-align:center}
+table.data th{background:#eef2fb; font-weight:800; font-size:13px}
+table.data td.calc{background:#f0fbf8; font-weight:800}
+.kpi{text-align:center; padding:10px}
+.kpi .n{font-size:30px; font-weight:900; letter-spacing:-1px}
+.kpi .l{font-size:12.5px; color:var(--muted); font-weight:700}
+.takeaway{background:linear-gradient(120deg,var(--ink),#2b3a63); color:#eef2ff; border-radius:16px;
+  padding:24px 26px; margin:24px 0}
+.takeaway h4{font-size:13px; letter-spacing:1px; opacity:.7; margin-bottom:12px}
+.takeaway .row3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.takeaway .row3 div{font-size:14.5px}
+.takeaway .row3 b{color:#8fd9ff}
+@media(max-width:760px){.takeaway .row3{grid-template-columns:1fr}}
+canvas{max-width:100%; touch-action:none}
+/* pixel matrix lab */
+.pxpanel-h{font-weight:800; font-size:14px; margin-bottom:10px; color:var(--ink2)}
+.pxgrid{display:grid; grid-template-columns:repeat(10,1fr); aspect-ratio:1; border:2px solid #26346b;
+  border-radius:6px; overflow:hidden; background:#fff; touch-action:none}
+.pxgrid .pc{border:1px solid #eef2fb; cursor:pointer}
+.pxmat{display:grid; grid-template-columns:repeat(10,1fr); grid-template-rows:repeat(10,1fr);
+  gap:2px; aspect-ratio:1}
+.pxmat .mc{display:flex; align-items:center; justify-content:center; font-size:10px;
+  font-weight:700; border:1px solid #e5e9f2; border-radius:4px; background:#fff; color:#c2c8d6;
+  font-variant-numeric:tabular-nums; user-select:none; overflow:hidden}
+.pxmat .mc.on{background:#fff1ee; color:#e2683b; border-color:#ffd6cc}
+.pxguide{margin-top:14px; background:#eef3ff; border-left:4px solid var(--eye);
+  border-radius:0 10px 10px 0; padding:12px 16px; font-size:14px}
+@media(max-width:760px){.pxmat .mc{font-size:8px}}
+.pxgrid .pc.sel{box-shadow:inset 0 0 0 3px rgba(15,24,48,.5)}
+.rgbrow{display:grid; grid-template-columns:56px 1fr 42px; align-items:center; gap:10px; margin-bottom:13px; font-weight:800; font-size:14px}
+.rgbrow input{width:100%}
+.rgbval{text-align:right; font-variant-numeric:tabular-nums; font-weight:800}
+.tensorgrid{display:grid; grid-template-columns:repeat(10,1fr); gap:4px}
+.tensorgrid .tc{font-family:ui-monospace,monospace; font-size:8px; text-align:center; padding:6px 1px;
+  border:1px solid #e5e9f2; border-radius:4px; background:#fff; color:#c6ccda; white-space:nowrap; overflow:hidden; user-select:none}
+.tensorgrid .tc.on{color:#1b2536; font-weight:700; border-color:#9aa4b5}
+@media(max-width:760px){.tensorgrid .tc{font-size:6.5px}}
+/* 미분 계산기 */
+.calcbox{background:#0f1830; color:#9fe8d8; font-family:ui-monospace,monospace; border-radius:12px;
+  padding:16px 18px; font-size:14px; line-height:1.95}
+.calcbox .lbl{color:#6fd3ff; letter-spacing:1px; font-size:12px}
+.calcbox .hr{border-top:1px solid #33415f; margin:9px 0}
+.calcbox .big{color:#7CFFB2; font-weight:800; font-size:16px}
+.gdstage{position:relative}
+.treasure{position:absolute; inset:0; display:none; align-items:center; justify-content:center}
+.treasure.show{display:flex}
+.treasure .box{background:#fff; border:3px solid #2fd48a; border-radius:16px; padding:18px 26px;
+  text-align:center; box-shadow:var(--shadow-lg)}
+.treasure .box h4{color:#e2683b; font-size:20px; margin:0 0 6px}
+.treasure .box p{margin:0 0 10px; font-size:14px}
+/* 차원 카드 */
+.dimgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media(max-width:760px){.dimgrid{grid-template-columns:1fr}}
+.dimcard{background:#fbfcff; border:1px solid var(--line); border-top:4px solid var(--dc);
+  border-radius:12px; padding:16px 18px}
+.dimcard .dt{font-weight:800; font-size:16px; margin-bottom:8px; color:var(--ink)}
+.dimcard .dt b{color:var(--dc)}
+.dimcard p{margin:0; font-size:14px; color:var(--ink2); line-height:1.65}
+/* setosa embed */
+.embed{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
+.embed .eh{display:flex; justify-content:space-between; align-items:center; padding:8px 14px;
+  background:#eef2fb; border-bottom:1px solid var(--line)}
+.embed .eh .en{font-weight:800; font-size:13px}
+.embed .eh a{font-size:12px; font-weight:700; color:var(--eye); text-decoration:none;
+  border:1px solid var(--line); padding:4px 10px; border-radius:8px}
+.embed iframe{width:100%; height:640px; border:0; display:block}
+/* 합성곱 체험 (네이티브) */
+.csel{font-family:inherit; font-size:13px; font-weight:700; padding:6px 10px; border:1.5px solid var(--line); border-radius:9px; background:#fff}
+.conv-wrap{display:flex; gap:16px; align-items:flex-start; justify-content:center; flex-wrap:wrap}
+.conv-col{text-align:center}
+.conv-col h4{font-size:13.5px; font-weight:800; margin:0 0 8px}
+.cgrid{display:inline-grid; gap:3px; padding:6px; background:#fff; border:2px solid #cdd6ea; border-radius:10px}
+.ccell{width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; border-radius:6px; color:#1b2536}
+.ccell.win{outline:3px dashed var(--eye); outline-offset:-2px; z-index:1}
+.fcell{width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; border-radius:50%; background:#e0e7ff; color:#4f46e5}
+.rcell{width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; border-radius:6px; cursor:pointer; border:1px solid var(--line); background:#f3f6fc; color:#aab2c4; transition:.12s}
+.rcell:hover{border-color:var(--eye)}
+.rcell.filled{background:#e0f5f1; color:#0c6b5f; border-color:#9ad9cd}
+.rcell.active{outline:3px solid var(--brain); outline-offset:-2px; background:#fff6e6; color:#b5721a}
+.convcalc{margin-top:16px; background:#f7f9ff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14px}
+.convterms{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:10px auto; max-width:420px}
+.convterm{background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px; text-align:center; font-size:12.5px; font-variant-numeric:tabular-nums}
+.convin{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center; margin-top:10px}
+.convin input{width:120px}
+/* ===== 합성곱 챌린지 게임 (그린·에메랄드) ===== */
+.cg{font-size:14px}
+.cg-screen{background:#fff;border:1px solid #cceee0;border-radius:18px;padding:24px}
+.cg-hidden{display:none}
+#cgStart,#cgResult{text-align:center}
+.cg-badge{display:inline-block;background:#d1fae5;color:#047857;font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px}
+.cg-title{font-size:24px;font-weight:900;margin:14px 0;background:linear-gradient(90deg,#16a34a,#0d9488);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.cg-intro{max-width:560px;margin:0 auto;text-align:left;background:#f0fdf9;border:1px solid #a7f3d0;border-radius:16px;padding:18px}
+.cg-intro p{margin:6px 0;font-size:14.5px}
+.cg-btn{display:inline-block;background:linear-gradient(135deg,#34d399,#10b981);color:#fff;border:none;font-weight:800;font-size:16px;padding:12px 28px;border-radius:999px;cursor:pointer;box-shadow:0 4px 15px rgba(16,185,129,.4);transition:.2s;font-family:inherit;margin-top:16px}
+.cg-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(16,185,129,.55)}
+.cg-btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.cg-btn-full{width:100%;display:block;margin-top:12px;font-size:15px;padding:11px}
+.cg-btn-dark{background:#1b2536;box-shadow:none}
+.cg-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#f0fdf9;border:1px solid #cceee0;border-radius:16px;padding:14px 18px;margin-bottom:18px}
+.cg-head-l{display:flex;align-items:center;gap:12px}
+.cg-cloud{font-size:22px;background:#d1fae5;padding:8px;border-radius:12px}
+.cg-h1{font-weight:800;font-size:17px;color:#1b2536}
+.cg-h2{font-size:12.5px;color:var(--muted);margin-top:2px}
+.cg-stats{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #e3eee9;border-radius:14px;padding:8px 18px}
+.cg-stat{text-align:center}
+.cg-stat-l{font-size:10px;font-weight:800;letter-spacing:1px;color:#3cae86}
+.cg-stat-v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;color:#059669}
+.cg-purple{color:#0d9488}
+.cg-stage-t{font-size:14px;color:#7fd6bb}
+.cg-div{width:1px;height:30px;background:#e3eee9}
+.cg-cols{display:grid;grid-template-columns:1fr auto 1.15fr;gap:16px;align-items:start}
+@media(max-width:820px){.cg-cols{grid-template-columns:1fr;gap:26px}}
+.cg-panel{background:#fff;border:1px solid #dcf3e9;border-radius:16px;padding:18px;text-align:center}
+.cg-mid{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cg-op{font-size:22px;color:#7fd6bb;font-weight:900;margin-bottom:4px}
+.cg-panel-h{font-weight:800;font-size:15px;margin-bottom:4px}
+.cg-indigo{color:#0d9488}
+.cg-sub{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.cg-gridwrap{position:relative;display:inline-block;margin-top:22px}
+.cg-rowlab{position:absolute;left:-26px;top:7px;bottom:7px;display:flex;flex-direction:column;justify-content:space-around;font-size:10px;font-weight:800;color:#3cae86}
+.cg-collab{position:absolute;top:-20px;left:7px;right:7px;display:flex;justify-content:space-around;font-size:10px;font-weight:800;color:#3cae86}
+.cg-grid{display:inline-grid;gap:3px;padding:7px;background:#f0fdf4;border:3px solid #a7f3d0;border-radius:14px}
+.cg-filt{background:#ecfeff;border-color:#a5f3fc}
+.cg-cell{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;border-radius:7px;color:#fff}
+.cg-cell.win{outline:3px dashed #f59e0b;outline-offset:-2px;z-index:1}
+.cg-fcell{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:50%;background:#cffafe;color:#0e7490}
+.cg-rcell{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:7px;background:#f2f7f5;color:#a9c1b8;border:1px solid #e3eee9}
+.cg-rcell.filled{background:#a7f3d0;color:#065f46}
+.cg-rcell.target{background:#fef08a;color:#854d0e;border:2px solid #eab308;animation:cgpulse 1.6s infinite}
+@keyframes cgpulse{0%,100%{box-shadow:0 0 0 0 rgba(234,179,8,.6)}50%{box-shadow:0 0 0 8px rgba(234,179,8,0)}}
+.cg-qbox{background:#f2fbf7;border:1px solid #d6efe4;border-radius:14px;padding:14px;margin-top:16px}
+.cg-q{font-size:13px;line-height:1.6;margin:0 0 10px}
+.cg-q b{background:#d1fae5;color:#047857;padding:0 4px;border-radius:4px}
+.cg-input{width:100%;padding:10px;font-size:22px;text-align:center;border:3px solid #e3eee9;border-radius:12px;font-family:inherit;color:#047857;font-weight:800}
+.cg-input:focus{outline:none;border-color:#34d399}
+.cg-fb{margin-top:8px;font-weight:800;font-size:13px;min-height:18px}
+.cg-solution{margin-top:16px;background:#fff;border:2px solid #a7f3d0;border-radius:16px;padding:18px}
+.cg-sol-h{font-weight:800;color:#047857;margin-bottom:10px}
+.cg-trace{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:460px;margin:0 auto 8px}
+.cg-tcell{background:#fff;border:1px solid #bbf7d0;border-radius:10px;padding:6px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.cg-tsum{text-align:center;font-weight:800;margin-top:8px}
+.cg-r-emoji{font-size:52px}
+.cg-compare{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;background:#f0fdf9;border:1px solid #cceee0;border-radius:16px;padding:18px;margin:14px 0}
+.cg-arrow{font-size:28px;color:#6ee7b7}
+.cg-grid-sm .cg-cell,.cg-grid-sm .cg-rcell{width:34px;height:34px;font-size:12px}
+.cg-final-stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.cg-fstat{border-radius:16px;padding:14px 26px;min-width:140px}
+.cg-fstat-pink{background:#d1fae5}
+.cg-fstat-purple{background:#cffafe}
+.cg-fl{font-size:12px;font-weight:800;color:#047857}
+.cg-fstat-purple .cg-fl{color:#0e7490}
+.cg-fv{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;color:#047857}
+.cg-fstat-purple .cg-fv{color:#0e7490}
+.cg-rank{background:#ecfdf5;border:1px solid #cceee0;border-radius:12px;padding:12px;font-weight:800;color:#047857;margin-top:6px}
+/* 더 알아보기 (접기) */
+details.moredetails > summary{cursor:pointer; font-weight:800; font-size:17px; list-style:none; display:flex; align-items:center; gap:9px}
+details.moredetails > summary::-webkit-details-marker{display:none}
+details.moredetails > summary::after{content:'▾'; margin-left:auto; color:var(--muted); font-size:14px; transition:.2s}
+details.moredetails[open] > summary::after{transform:rotate(180deg)}
+.md-body{margin-top:14px}
+.md-body p{margin:10px 0}
+.md-ex{background:#f7f9ff; border:1px solid var(--line); border-left:4px solid var(--eye); border-radius:0 12px 12px 0; padding:12px 16px; margin:12px 0}
+.md-ex b{color:var(--eye)}
+/* 상관계수 미터 */
+.rmeter{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#e2683b,#e5e9f2,#3b6ef5)}
+.rmeter .ptr{position:absolute;top:-5px;width:5px;height:24px;background:#1b2536;border-radius:3px;transform:translateX(-50%);transition:left .15s}
+/* 퍼셉트론 토글 */
+.ptoggle{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--line);border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:800;font-size:15px;background:#fff;user-select:none;transition:.12s}
+.ptoggle:hover{border-color:var(--judge)}
+.ptoggle.on{border-color:var(--judge);background:var(--judge-soft);color:#0c6b5f}
+.ptoggle .pw{font-size:12.5px;color:var(--muted);font-weight:700}
+.cls-reveal>summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--judge);list-style:none;display:inline-flex;align-items:center;gap:6px;background:var(--judge-soft);padding:8px 14px;border-radius:999px}
+.cls-reveal>summary::-webkit-details-marker{display:none}
+.cls-reveal[open]>summary{margin-bottom:6px}
+.cls-reveal:not([open])>*:not(summary){display:none}
+/* 판단 로드맵 */
+.roadmap{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.rm-step{flex:1;min-width:150px;background:#f7f9ff;border:1px solid var(--line);border-top:4px solid var(--judge);border-radius:12px;padding:16px;text-align:center}
+.rm-step .rm-n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:900;display:grid;place-items:center;margin:0 auto 8px}
+.rm-step b{font-size:18px;display:block}
+.rm-step span{font-size:13px;color:var(--muted);display:block;margin-top:4px;line-height:1.5}
+.rm-arrow{display:flex;align-items:center;font-size:24px;color:var(--muted);font-weight:900}
+.mlp-slot{border:2px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center;color:var(--muted);font-size:14px;background:#fafbff;margin-top:12px}
+.mlp-slot img{max-width:100%;border-radius:10px}
+.gate-tab.gate-on{background:var(--judge);color:#fff;border-color:var(--judge)}
+.tl-year{display:inline-block;font-weight:900;font-size:14px;color:#fff;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+@media(max-width:640px){.rm-arrow{transform:rotate(90deg);justify-content:center}}
+.rmeter-lab{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:700;margin-top:6px}
+.note{font-size:13px; color:var(--muted)}
+/* kick / hook / 교과 badge / trend */
+.kick{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800;
+  color:var(--eye); background:var(--eye-soft); padding:5px 13px; border-radius:999px; margin-bottom:8px}
+.hook{background:linear-gradient(135deg,#eef3ff,#e7f7f3); border:1px solid #d7e3ff;
+  border-radius:16px; padding:20px 22px; margin:18px 0 4px}
+.hook .q{font-size:clamp(16px,2.4vw,19px); font-weight:800; line-height:1.55; margin:0; color:var(--ink)}
+.xbadges{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.xbadge{display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:800;
+  color:#7a5b12; background:#fff5e2; border:1px solid #ffe1a8; padding:4px 11px; border-radius:999px}
+.trend{background:linear-gradient(120deg,#f0fbf8,#eafaf6); border:1px solid #bfe9df;
+  border-radius:16px; padding:18px 22px; margin:20px 0}
+.trend .th{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800;
+  color:var(--judge); background:#d6f5ee; padding:4px 12px; border-radius:999px; margin-bottom:8px}
+.trend p{margin:6px 0 0; font-size:14.5px}
+.fx{font-family:ui-monospace,'Cambria Math',monospace; background:#0f1830; color:#9fe8d8;
+  padding:1px 7px; border-radius:5px; font-size:.95em}
+
+footer{padding:50px 0 70px; text-align:center; color:var(--muted); font-size:13.5px}
+.toc-mini{position:fixed; right:16px; bottom:16px; z-index:40; display:flex; flex-direction:column; gap:6px}
+
+/* ===== 전체 글자 확대 (2차) ===== */
+body{font-size:18.5px}
+.brand{font-size:16px}
+.navlinks a{font-size:14.5px}
+.hero .sub{font-size:clamp(16px,2.6vw,21px)}
+.hero .meta{font-size:15.5px}
+.key .k{font-size:14.5px}
+.key h3{font-size:19px}
+.key p{font-size:15.5px}
+.lesson .tagline{font-size:16px}
+.goal{font-size:18px}
+.goal>b:first-child{font-size:14px}
+.card h3{font-size:23px}
+.card p{font-size:18px}
+.hook .q{font-size:clamp(18px,2.8vw,22px)}
+.xbadge{font-size:14.5px}
+.kick{font-size:14px}
+.pill{font-size:13.5px}
+.note{font-size:15.5px}
+.mathbox{font-size:23px}
+.mathbox small{font-size:15px}
+.lab-tag{font-size:13.5px}
+.lab>p,.lab p{font-size:17px}
+table.data{font-size:16.5px}
+table.data th{font-size:15px}
+.kpi .l{font-size:14.5px}
+.kpi .n{font-size:34px}
+.takeaway .row3 div{font-size:17px}
+.takeaway h4{font-size:15px}
+.trend p{font-size:17px}
+.trend .th{font-size:14px}
+.tnote .tn-h{font-size:15px}
+.tnote .tn-b{font-size:16.5px}
+.md-body p{font-size:17px}
+.md-ex{font-size:15.5px}
+details.moredetails > summary{font-size:19px}
+.dimcard .dt{font-size:18.5px}
+.dimcard p{font-size:16.5px}
+.mkt-link{font-size:16.5px}
+.prompt{font-size:16px}
+.lesson h2{font-size:clamp(24px,3.6vw,33px)}
+.rmeter-lab{font-size:12px}
+.pxpanel-h{font-size:15px}
+.pxguide{font-size:15px}
+.convin input,input[type=number]{font-size:16px}
+footer{font-size:14.5px}
+.cg{font-size:15px}
+.cg-h1{font-size:18px}
+.cg-h2{font-size:13px}
+.cg-q{font-size:14px}
+.cg-sub{font-size:13px}
+.embed .eh .en{font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<div class="topbar">
+  <div class="wrap row">
+    <div class="brand">AI<span>×</span>수학<span>×</span>마케팅</div>
+    <nav class="navlinks">
+      <a href="#intro" data-tab="intro">시작</a>
+      <a href="#l1" data-tab="l1">1·눈</a>
+      <a href="#l2" data-tab="l2">2·뇌</a>
+      <a href="#l3" data-tab="l3">3·판단</a>
+      <a href="#l41" data-tab="mkt">4·마케팅</a>
+      <a href="#epilogue" data-tab="epilogue">🧭 마무리</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="intro" data-tab="intro">
+  <div class="wrap">
+    <span class="eyebrow">코더가 아닌 리더를 위한 AI 리터러시</span>
+    <h1>AI × 수학 × 마케팅<br>데이터로 설득하는 문과형 마케터 되기</h1>
+    <p class="sub">셰익스피어를 읽으려면 영어가 필요하듯, 인공지능 시대를 이해하려면 인공지능의 언어인 <b>수학</b>을 알아야 합니다. 복잡한 계산이 아니라, 데이터 속 규칙을 찾는 <b>논리</b>를 배우는 여정입니다.</p>
+    <div class="keys">
+      <div class="key" style="border-color:rgba(140,180,255,.5)">
+        <div class="ic">👁️</div><div class="k">See · 세상을 본다</div>
+        <h3>인공지능의 눈</h3>
+        <p>모든 것을 숫자로 바꿔 인식한다.<br>수학의 열쇠 — <b>행렬(Matrix)</b></p>
+      </div>
+      <div class="key" style="border-color:rgba(255,200,130,.5)">
+        <div class="ic">🧠</div><div class="k">Think · 스스로 생각한다</div>
+        <h3>인공지능의 뇌</h3>
+        <p>오차를 줄이며 똑똑해진다.<br>수학의 열쇠 — <b>미분(Derivative)</b></p>
+      </div>
+      <div class="key" style="border-color:rgba(140,240,220,.5)">
+        <div class="ic">⚖️</div><div class="k">Judge · 현명하게 판단한다</div>
+        <h3>인공지능의 판단</h3>
+        <p>데이터 속 의미를 찾아 분류·예측한다.<br>수학의 열쇠 — <b>거리와 선</b></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1차시 : 인공지능의 눈 ============ -->
+<section class="lesson" id="l1" data-tab="l1">
+  <div class="wrap">
+    <div class="lesson-head">
+      <div class="badge" style="background:linear-gradient(135deg,#3b6ef5,#5a86ff)">1<br>차시</div>
+      <div>
+        <h2>인공지능의 눈 — 데이터의 표현</h2>
+        <div class="tagline">👁️ 행렬 · 벡터 · 텐서 &nbsp;|&nbsp; “인공지능은 세상을 어떻게 ‘보는’ 걸까?”</div>
+      </div>
+    </div>
+    <div class="goal" style="border-color:var(--eye)">
+      <b>학습목표</b>
+      인공지능이 이미지·데이터를 <b>숫자(행렬)</b>로 바꾸어 인식하는 원리를 이해하고, 벡터·행렬·텐서의 차이를 설명할 수 있다.
+    </div>
+    <div class="hook"><p class="q">🤔 이 고양이 사진 한 장을, 기계는 대체 <span style="color:var(--eye)">어떻게 ‘보는’</span> 걸까요?</p>
+      <div class="xbadges"><span class="xbadge">🎓 벡터(1차원)</span><span class="xbadge">🎓 행렬(2차원)</span><span class="xbadge">🎓 텐서(3차원)</span><span class="xbadge">🎓 행렬의 덧셈</span></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🔍</span> 핵심 한 문장</h3>
+      <p>우리가 보는 예쁜 사진은, 컴퓨터에게는 <b>0부터 255까지의 숫자가 빼곡히 적힌 거대한 모눈종이(행렬)</b>일 뿐입니다. 사진 속 점 하나(픽셀)가 곧 숫자 하나입니다.</p>
+      <div class="chips">
+        <span class="pill" style="background:var(--eye-soft);color:var(--eye)">픽셀 = 숫자 1개</span>
+        <span class="pill" style="background:var(--eye-soft);color:var(--eye)">흑백 = 행렬(2D)</span>
+        <span class="pill" style="background:var(--eye-soft);color:var(--eye)">컬러 = 텐서(3D)</span>
+      </div>
+      <div class="tnote"><div class="tn-h">🍎 도입 발문</div><div class="tn-b">
+        <p>“여러분 셀카 많이 찍죠? 폰 속 AI는 여러분 얼굴을 <b>어떻게 기억</b>할까요?” 사진 아이콘을 크게 확대(200%~)해서 <b>네모난 점(픽셀)</b>을 직접 보여주며 시작하면 몰입도가 높습니다.</p>
+      </div></div>
+    </div>
+
+    <!-- LAB 1 : 흑백 행렬 -->
+    <div class="lab">
+      <span class="lab-tag">🧪 체험 1 · 인공지능의 눈: 행렬(Matrix) 체험</span>
+      <p style="margin-top:0">흰 종이(255)에 그림을 그려보세요. 색이 진해질수록 숫자는 <b>0(검정)</b>에 가까워집니다. 오른쪽이 컴퓨터가 저장하는 <b>행렬</b>이에요.</p>
+      <div class="grid2" style="gap:22px">
+        <div>
+          <div class="pxpanel-h">🎨 이미지 (255: 흰색 ~ 0: 검정)</div>
+          <div id="pixGrid" class="pxgrid"></div>
+        </div>
+        <div>
+          <div class="pxpanel-h">🔢 컴퓨터의 행렬 데이터</div>
+          <div id="pixMatrix" class="pxmat"></div>
+        </div>
+      </div>
+      <div style="margin-top:12px; text-align:right"><button class="btn ghost sm" id="pixClear">↺ 전체 지우기</button></div>
+      <div class="pxguide">💡 <b>수업 가이드:</b> 처음은 빛이 꽉 찬 255(흰색)입니다. 클릭(또는 드래그)해서 빛을 줄여가며(숫자를 작게 하며) 그림을 그려봅시다.</div>
+    </div>
+
+    <!-- LAB 2 : RGB 텐서 -->
+    <div class="lab" style="background:linear-gradient(180deg,#fffafb,#fff2f2)">
+      <span class="lab-tag" style="color:#d63b57;background:#ffe6ea">🧪 체험 2 · 컬러는 3차원 텐서</span>
+      <p style="margin-top:0">칸을 <b>클릭</b>해 색을 칠해 보세요. 흑백은 픽셀당 숫자 1개지만, 컬러는 <b>빨강·초록·파랑 3개</b>가 필요합니다. 아래에 컴퓨터가 보는 <b>텐서(R,G,B)</b>가 실시간으로 나타나요.</p>
+      <div class="grid2" style="gap:24px; align-items:center">
+        <div><div id="rgbGrid" class="pxgrid" style="border-color:#26346b"></div></div>
+        <div>
+          <div id="rgbSel" style="color:#e2683b; font-weight:800; margin-bottom:12px; font-size:15px">선택: (–, –)</div>
+          <div class="rgbrow"><span style="color:#e23b3b">Red</span><input type="range" id="rS" min="0" max="255" value="255" style="accent-color:#e23b3b"><span class="rgbval" id="rV">255</span></div>
+          <div class="rgbrow"><span style="color:#22a744">Green</span><input type="range" id="gS" min="0" max="255" value="0" style="accent-color:#22a744"><span class="rgbval" id="gV">0</span></div>
+          <div class="rgbrow"><span style="color:#3b6ef5">Blue</span><input type="range" id="bS" min="0" max="255" value="0" style="accent-color:#3b6ef5"><span class="rgbval" id="bV">0</span></div>
+          <button class="btn" id="rgbClear" style="width:100%; margin-top:12px; background:#e2683b">전체 지우기</button>
+          <div class="note" style="margin-top:8px">칸을 클릭하면 현재 색으로 칠해지고, 슬라이더로 그 칸의 색을 바꿀 수 있어요.</div>
+        </div>
+      </div>
+      <div class="pxpanel-h" style="text-align:center; margin:24px 0 12px; font-size:16px; color:var(--eye)">🔢 컴퓨터가 보는 데이터 (Tensor)</div>
+      <div id="rgbTensor" class="tensorgrid"></div>
+    </div>
+
+    <!-- LAB 3 : 밝기 = 행렬 연산 -->
+    <div class="lab">
+      <span class="lab-tag">🧪 체험 3 · 필터의 정체 = 행렬 연산</span>
+      <p style="margin-top:0">사진을 밝게 만드는 필터는 마법이 아닙니다. <b>행렬의 모든 숫자에 똑같이 +값</b>을 더하면 이미지가 그만큼 밝아져요.</p>
+      <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:center">
+        <div style="text-align:center"><canvas id="imgBase" width="120" height="120" style="border-radius:10px;border:1px solid var(--line)"></canvas><div class="note">원본</div></div>
+        <div style="font-size:30px; color:var(--eye); font-weight:900">＋ <span id="brightV">40</span> →</div>
+        <div style="text-align:center"><canvas id="imgOut" width="120" height="120" style="border-radius:10px;border:1px solid var(--line)"></canvas><div class="note">결과 행렬</div></div>
+      </div>
+      <input type="range" id="brightS" min="-80" max="80" value="40" style="margin-top:14px">
+      <div class="mathbox" style="font-size:16px">결과 = 원본 행렬 + <span id="brightV2">40</span> <small>모든 픽셀 값에 일괄 덧셈 → 회전·블러도 모두 행렬 연산의 결과</small></div>
+
+      <div style="margin-top:20px; border-top:1px solid var(--line); padding-top:16px">
+        <p style="margin:0 0 12px"><b>한 걸음 더 — 커널(Kernel)</b>: 밝기뿐 아니라 <b>흐리게·선명하게·윤곽선 검출</b> 같은 필터도 전부 작은 숫자판(<b>커널</b>) 행렬을 픽셀에 곱해 더하는 <b>행렬 연산</b>입니다. 아래에서 커널 숫자를 바꾸며 사진이 어떻게 변하는지 직접 확인해 보세요.</p>
+        <div class="embed">
+          <div class="eh"><span class="en">🖼️ Image Kernels 인터랙티브 · Setosa</span>
+            <a href="https://setosa.io/ev/image-kernels/" target="_blank" rel="noopener">↗ 새 창에서 열기</a></div>
+          <iframe src="https://setosa.io/ev/image-kernels/" title="Setosa · Image Kernels" loading="lazy"></iframe>
+        </div>
+        <p class="note" style="margin-top:8px">※ 학교 네트워크에서 화면이 안 보이면 위 <b>새 창에서 열기</b>를 누르거나, 주소창에 <b>setosa.io/ev/image-kernels</b> 를 입력하세요.</p>
+      </div>
+
+      <div style="margin-top:145px; border-top:1px solid var(--line); padding-top:16px">
+        <p style="margin:0 0 14px"><b>한 걸음 더 — 합성곱(Convolution) 챌린지</b>: 커널(필터)이 이미지 위를 훑으며 <b>같은 위치끼리 곱해서 모두 더하는</b> 것이 합성곱입니다. 아래 <b>[필터 마법 시작하기]</b>를 눌러, 결과 행렬 <b>9칸</b>을 모두 채우는 데 걸린 <b>시간에 도전</b>해 보세요!</p>
+        <div id="cgApp" class="cg">
+          <div id="cgStart" class="cg-screen">
+            <div class="cg-badge">🌸 합성곱 챌린지</div>
+            <h3 class="cg-title">디지털 이미지와 행렬 연산 🪄</h3>
+            <div class="cg-intro">
+              <p>✨ <b>디지털 이미지의 이해:</b> 격자 안의 숫자·색이 모여 하나의 패턴(이미지)을 만들어요!</p>
+              <p>📍 <b>전체 영역 계산:</b> 결과 행렬 <b>9칸</b>을 모두 채워봅니다.</p>
+              <p>🧩 <b>패턴의 변화 관찰:</b> 필터를 거친 뒤 숫자·모양이 어떻게 바뀌는지 확인!</p>
+            </div>
+            <button class="cg-btn" id="cgStartBtn">필터 마법 시작하기 💖</button>
+          </div>
+
+          <div id="cgGame" class="cg-screen cg-hidden">
+            <div class="cg-head">
+              <div class="cg-head-l"><span class="cg-cloud">☁️</span><div><div class="cg-h1">뽀샤시 블러(Blur) 필터 적용하기</div><div class="cg-h2">입력 패턴에 필터를 곱해 더한 뒤, 결과 행렬 9칸을 모두 채워주세요!</div></div></div>
+              <div class="cg-stats">
+                <div class="cg-stat"><div class="cg-stat-l">TIME</div><div class="cg-stat-v" id="cgTime">00:00</div></div>
+                <div class="cg-div"></div>
+                <div class="cg-stat"><div class="cg-stat-l">STAGE</div><div class="cg-stat-v cg-purple"><span id="cgStage">1</span><span class="cg-stage-t">/9</span></div></div>
+              </div>
+            </div>
+            <div class="cg-cols">
+              <div class="cg-panel">
+                <div class="cg-panel-h" id="cgImgTitle">🖼️ 입력 이미지 (5×5)</div>
+                <div class="cg-sub">숫자·색이 만드는 모양을 확인하세요</div>
+                <div class="cg-gridwrap">
+                  <div class="cg-rowlab"><span>1행</span><span>2행</span><span>3행</span><span>4행</span><span>5행</span></div>
+                  <div class="cg-collab"><span>1열</span><span>2열</span><span>3열</span><span>4열</span><span>5열</span></div>
+                  <div id="cgImg" class="cg-grid" style="grid-template-columns:repeat(5,46px)"></div>
+                </div>
+              </div>
+              <div class="cg-panel cg-mid">
+                <div class="cg-op">✳️</div>
+                <div class="cg-panel-h cg-indigo">✨ 블러 필터 (3×3)</div>
+                <div class="cg-sub">모두 1인 마법의 필터</div>
+                <div id="cgFilt" class="cg-grid cg-filt" style="grid-template-columns:repeat(3,46px)"></div>
+              </div>
+              <div class="cg-panel">
+                <div class="cg-op cg-op2">🟰</div>
+                <div class="cg-panel-h cg-indigo">🎯 결과 행렬 (3×3)</div>
+                <div class="cg-sub">5×5에 3×3 필터를 적용하면 3×3으로 줄어들어요!</div>
+                <div class="cg-gridwrap" style="margin:22px auto 0">
+                  <div class="cg-rowlab"><span>1행</span><span>2행</span><span>3행</span></div>
+                  <div class="cg-collab"><span>1열</span><span>2열</span><span>3열</span></div>
+                  <div id="cgRes" class="cg-grid" style="grid-template-columns:repeat(3,46px)"></div>
+                </div>
+                <div class="cg-qbox">
+                  <p id="cgQ" class="cg-q"></p>
+                  <input type="number" id="cgInput" class="cg-input" placeholder="값 입력">
+                  <button class="cg-btn cg-btn-full" id="cgSubmit">결과 확인하기!</button>
+                  <div id="cgFb" class="cg-fb"></div>
+                </div>
+              </div>
+            </div>
+            <div id="cgSolution" class="cg-solution cg-hidden">
+              <div class="cg-sol-h">📝 계산 과정 (오답 확인)</div>
+              <div id="cgTrace" class="cg-trace"></div>
+              <button class="cg-btn cg-btn-dark cg-btn-full" id="cgNext">다음 칸으로! 🚀</button>
+            </div>
+          </div>
+
+          <div id="cgResult" class="cg-screen cg-hidden">
+            <div class="cg-r-emoji">🥳</div>
+            <h3 class="cg-title">축하해요! 행렬 완성!</h3>
+            <p class="cg-sub" style="font-size:15px">결과 행렬 9칸을 모두 채웠어요.</p>
+            <div class="cg-compare">
+              <div><div class="cg-sub">원본 <span id="cgFinalName"></span> (5×5)</div><div id="cgFinalImg" class="cg-grid cg-grid-sm" style="grid-template-columns:repeat(5,34px)"></div></div>
+              <div class="cg-arrow">➡</div>
+              <div><div class="cg-sub">필터 적용 결과 (3×3)</div><div id="cgFinalRes" class="cg-grid cg-grid-sm" style="grid-template-columns:repeat(3,34px)"></div></div>
+            </div>
+            <div class="cg-final-stats">
+              <div class="cg-fstat cg-fstat-pink"><div class="cg-fl">⏱️ 걸린 시간</div><div id="cgFinalTime" class="cg-fv">00:00</div></div>
+              <div class="cg-fstat cg-fstat-purple"><div class="cg-fl">🎯 정답</div><div id="cgFinalScore" class="cg-fv">0 / 9</div></div>
+            </div>
+            <div id="cgRank" class="cg-rank"></div>
+            <p class="note" style="margin-top:4px">⏱️ <b>가장 짧은 시간</b>에 9칸을 모두 맞힌 사람이 우승! 이 화면을 캡처해 인증하세요.</p>
+            <button class="cg-btn" id="cgReset">다시 도전하기 🎀</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">📊</span> 데이터의 차원 이해하기</h3>
+      <div class="dimgrid">
+        <div class="dimcard" style="--dc:#12a594"><div class="dt"><b>1D</b> : 벡터(Vector)</div><p>픽셀 한 칸에 들어있는 <b style="color:#e2683b">[R, G, B]</b> 숫자 묶음입니다. 한 방향으로만 나열된 데이터의 줄이에요.</p></div>
+        <div class="dimcard" style="--dc:#f0a92b"><div class="dt"><b>2D</b> : 매트릭스(Matrix)</div><p>가로와 세로가 있는 <b>숫자 판</b>입니다. 흑백 이미지는 하나의 매트릭스로 표현됩니다.</p></div>
+        <div class="dimcard" style="--dc:#e2683b"><div class="dt"><b>3D</b> : 텐서(Tensor)</div><p>매트릭스가 여러 겹 쌓인 <b>숫자 상자</b>입니다. 컬러 이미지는 R, G, B 채널이 쌓인 3차원 텐서입니다.</p></div>
+      </div>
+      <p class="note" style="margin-top:14px">💡 학교 시간표(월~금 × 1~7교시)도 사실 하나의 <b>행렬</b>입니다. 픽셀 하나의 색 (R,G,B)는 <b>3차원 벡터</b>, 그 벡터들이 격자로 쌓이면 텐서가 돼요.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🎭</span> 만들기 · 내 얼굴을 인식하는 웹앱 (Gemini Canvas)</h3>
+      <p>AI가 이미지를 <b>숫자(행렬)</b>로 본다는 걸 배웠죠? 그 원리로 <b>내 얼굴을 인식하는 웹앱</b>을 직접 만들어 볼까요? <b>Gemini Canvas</b>에 아래 문장을 <b>그대로 붙여넣기만</b> 하면 코딩 한 줄 없이 앱이 만들어지고, 오른쪽 <b>미리보기에서 바로 실행</b>돼요. (어려운 용어는 다 뺐어요 — 필요한 건 Gemini가 알아서 만들어 줍니다!)</p>
+      <p class="note">💡 <b>사용법</b>: Gemini(gemini.google.com) 접속 → 아래 문장 <b>복사·붙여넣기</b> → Canvas로 앱이 만들어지면 브라우저가 물어보는 <b>카메라 권한 “허용”</b> 클릭 → 바로 실행! &nbsp;⚠️ <b>미리보기에서 카메라가 안 켜질 수도</b> 있어요. 그래서 각 문장에 “<b>사진 업로드로도 되게 해줘</b>”를 넣어 뒀어요 — 셀카 사진을 올리면 어디서든 확실히 작동합니다.</p>
+
+      <div class="prompt"><span class="plevel">⭐ 기초 · 얼굴 찾기</span><button class="pcopy">복사</button><span class="ptext">웹캠으로 사람 얼굴을 인식해서 얼굴 둘레에 네모 상자를 그려주는 웹앱을 만들어줘. 카메라 켜기 버튼을 넣고, 카메라가 안 되면 사진을 올려서도 얼굴을 찾게 해줘. 필요한 기능은 네가 알아서 넣고 웹페이지 한 개로 완성해줘.</span></div>
+
+      <div class="prompt"><span class="plevel">⭐⭐ 표정 알아맞히기</span><button class="pcopy">복사</button><span class="ptext">내 얼굴을 보고 지금 표정이 웃는지, 화났는지, 놀랐는지 알아맞혀서 화면에 큰 글씨로 보여주는 웹앱을 만들어줘. 웹캠으로 실시간으로 하고, 카메라가 안 되면 사진 업로드로도 되게 해줘.</span></div>
+
+      <div class="prompt"><span class="plevel">⭐⭐⭐ 얼굴에 마스크 씌우기</span><button class="pcopy">복사</button><span class="ptext">얼굴을 인식해서 눈·코·입 위치에 맞춰 선글라스나 강아지 코 같은 스티커를 씌워주는 웹앱을 만들어줘. 스냅챗 필터처럼 얼굴을 따라 움직이게 하고, 스티커를 바꾸는 버튼도 넣어줘. 카메라가 안 되면 사진으로도 되게 해줘.</span></div>
+
+      <div class="prompt"><span class="plevel">⭐⭐⭐⭐ 나만의 필터 만들기</span><button class="pcopy">복사</button><span class="ptext">얼굴 인식 앱에 왕관, 토끼 귀, 콧수염, 하트 눈 같은 필터 버튼을 여러 개 넣어서, 버튼을 누르면 내 얼굴 위에 그 스티커가 실시간으로 따라 움직이게 만들어줘. 웹페이지 한 개로 완성해줘.</span></div>
+
+      <div class="prompt"><span class="plevel">🎉 응용 · 얼굴 인증 웹앱</span><button class="pcopy">복사</button><span class="ptext">내 얼굴을 한 번 등록해두면, 다음에 보이는 사람이 '나'인지 아닌지 판별해서 "본인 확인 ✅" 또는 "다른 사람 ❌"을 보여주는 얼굴 인증 웹앱을 만들어줘. 등록한 얼굴과 얼마나 비슷한지(거리)로 판단하게 하고, 카메라가 안 되면 사진 두 장을 비교하는 방식으로도 되게 해줘.</span></div>
+
+      <p class="note" style="margin-top:12px">🔑 <b>잘 안 될 때</b>: 미리보기에서 카메라가 안 켜지면 브라우저가 물어보는 <b>카메라 권한을 “허용”</b>했는지 먼저 확인하세요. 그래도 안 되면 “<b>사진 업로드 방식으로 바꿔줘</b>”라고 한 줄만 더 보내면 확실히 작동해요. 결과가 아쉬우면 “<b>상자를 더 굵게</b>”, “<b>더 정확하게 인식해줘</b>”처럼 이어서 부탁하면 됩니다. <b>🛒 마케팅 연결</b>: 얼굴 인식은 무인매장 결제·연령 추정 광고·VIP 고객 자동 인사에 그대로 쓰여요!</p>
+    </div>
+
+    <div class="takeaway">
+      <h4>오늘의 핵심 3</h4>
+      <div class="row3">
+        <div><b>① 픽셀 = 숫자</b><br>사진 속 점 하나가 곧 숫자 하나다.</div>
+        <div><b>② 이미지 = 행렬</b><br>인공지능에게 이미지는 거대한 숫자판이다.</div>
+        <div><b>③ 행렬은 안경</b><br>우리가 배운 행렬이 AI가 세상을 보는 안경이다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 2차시 : 인공지능의 뇌 ============ -->
+<section class="lesson" id="l2" data-tab="l2">
+  <div class="wrap">
+    <div class="lesson-head">
+      <div class="badge" style="background:linear-gradient(135deg,#f39a2b,#ffb454)">2<br>차시</div>
+      <div>
+        <h2>인공지능의 뇌 — 학습과 최적화</h2>
+        <div class="tagline">🧠 함수 · 미분 &nbsp;|&nbsp; “인공지능은 어떻게 스스로 똑똑해질까?”</div>
+      </div>
+    </div>
+    <div class="goal" style="border-color:var(--brain)">
+      <b>학습목표</b>
+      인공지능이 <b>오차(손실함수)</b>를 줄이며 정답을 찾아가는 <b>경사하강법</b>의 원리를, 미분(기울기)과 연결해 이해한다.
+    </div>
+    <div class="hook"><p class="q">🧗 눈을 가린 채 <span style="color:var(--brain)">골짜기 바닥의 보물</span>을 찾으려면? 발끝의 ‘기울기’만 믿고 한 걸음씩 내려가면 됩니다.</p>
+      <div class="xbadges"><span class="xbadge">🎓 미분계수 = 접선의 기울기</span><span class="xbadge">🎓 이차함수의 최솟값</span><span class="xbadge">🎓 도함수</span></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🏔️</span> 하나의 이야기만 기억하세요</h3>
+      <p>인공지능의 학습은 <b>안개가 자욱한 골짜기에서 가장 낮은 바닥(정답)을 찾아 내려가는 여행</b>입니다. 처음엔 엉뚱한 답을 내놓지만(산 꼭대기), 한 걸음씩 오차를 줄이며 바닥으로 향합니다.</p>
+      <div class="grid2">
+        <div class="mathbox">손실함수 = 틀린 정도 점수판<small>틀릴수록 높고(산 꼭대기), 정답에 가까울수록 낮다(골짜기 바닥). 보통 y = x² 밥그릇 모양</small></div>
+        <div class="mathbox" style="background:#3a2a0f;color:#ffe4b8">미분 = 기울기 = 나침반<small>“지금 어디로 가야 바닥이 나와?” 내려갈 방향을 가리키는 손가락</small></div>
+      </div>
+    </div>
+
+    <!-- LAB : 실시간 미분 계산기 -->
+    <div class="lab" style="background:linear-gradient(180deg,#fffdf7,#fff6e8)">
+      <span class="lab-tag" style="color:var(--brain);background:var(--brain-soft)">🧪 체험 · 실시간 미분 계산기 게임</span>
+      <p style="margin-top:0">함수 <b>f(x) = 0.5x²</b> 위를 움직여 보세요! 캐릭터의 위치(x)가 공식에 대입되어 실시간으로 <b>기울기(미분값)</b>가 계산됩니다.</p>
+      <div class="gdstage">
+        <canvas id="gdCanvas" width="640" height="320" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:640px;display:block;margin:0 auto"></canvas>
+        <div class="treasure" id="gdTreasure"><div class="box">
+          <h4>🎁 보물 발견!</h4>
+          <p>바닥(기울기 0)을 정확히 찾았어요!</p>
+          <button class="btn ghost sm" id="gdAgain">한 번 더 하기</button>
+        </div></div>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="kpi card" style="margin:0;padding:14px"><div class="l">📍 현재 위치 (x)</div><div class="n" id="gdX" style="color:var(--brain)">-3.0</div></div>
+        <div class="kpi card" style="margin:0;padding:14px"><div class="l">🧭 미분 나침반 f′(x)</div><div class="n" id="gdSlope" style="color:#e2683b">-3.0</div></div>
+      </div>
+      <div class="calcbox" style="margin-top:16px">
+        <div class="lbl">[ REAL-TIME CALCULATION ]</div>
+        <div>지금 함수: <b style="color:#eaf0ff">f(x) = 0.5x²</b></div>
+        <div>현재 좌표: <b style="color:#eaf0ff">x = <span id="cbX">-3.0</span></b></div>
+        <div>계산 과정: <span id="cbCalc">f′(x) = (2 × 0.5) × (-3.0) = -3.0</span></div>
+        <div class="hr"></div>
+        <div class="big">현재 기울기 = <span id="cbSlope">-3.0</span></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px">
+        <button class="btn ghost" id="gdLeft" style="border-color:var(--brain);color:#b5721a;background:#fff3df">◀ 왼쪽 (−0.2)</button>
+        <button class="btn" id="gdRight" style="background:var(--eye)">오른쪽 (+0.2) ▶</button>
+        <button class="btn ghost" id="gdReset">초기화</button>
+      </div>
+      <div id="gdMsg" style="text-align:center;margin-top:12px;font-weight:800;color:var(--muted)"></div>
+
+      <div class="card" style="margin-top:18px; background:#f5f3ff; border-color:#ddd6f5">
+        <h3 style="color:#6c4bd6"><span class="em">📝</span> “계산의 손맛” 수식 풀이 과정</h3>
+        <p><b style="color:#6c4bd6">① 지수 내리기 (Power Rule):</b> 함수 f(x)=0.5x²에서 지수 <b>2</b>를 앞으로 내려서, 앞에 있는 <b>0.5</b>와 곱해줍니다.</p>
+        <div class="mathbox" style="background:#fff;color:#1b2536;font-size:17px">f′(x) = (2 × 0.5) · x²⁻¹</div>
+        <p><b style="color:#6c4bd6">② 지수 빼기 및 단순화:</b> 지수 2에서 1을 빼면 1이 되고, 상수를 계산하면 1이 됩니다.</p>
+        <div class="mathbox" style="background:#fff;color:#1b2536;font-size:17px">f′(x) = 1.0 · x¹ = x</div>
+        <p>즉, <b>기울기 값은 현재 x 위치와 정확히 같아집니다!</b></p>
+        <p><b style="color:#6c4bd6">③ 결과 확인:</b> 위 검은색 계산창을 보세요. 현재 x가 1.2라면 기울기도 1.2, x가 −2.0이면 기울기도 −2.0. 기울기가 <b>0이 되는 것(x=0)</b>이 바로 우리가 찾는 평평한 <b>보물 지점</b>입니다!</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🧭</span> AI의 공부법 4단계</h3>
+      <div class="grid2">
+        <div>
+          <p><b>① 오차(Error)</b> — 처음엔 바보라서 엉뚱한 답. 틀린 정도가 크다(산 꼭대기).</p>
+          <p><b>② 미분(Derivative)</b> — 어느 쪽이 내리막인지 기울기로 알아낸다.</p>
+        </div>
+        <div>
+          <p><b>③ 경사하강법(Gradient Descent)</b> — 내리막으로 한 걸음씩 조심조심.</p>
+          <p><b>④ 최적의 정답</b> — 미분값이 0인 평지에 도착하면 학습 끝!</p>
+        </div>
+      </div>
+      <div class="mathbox">기울기 = 0 &nbsp;⟺&nbsp; 골짜기 바닥 &nbsp;⟺&nbsp; 학습 완료<small>더 내려갈 곳이 없다는 신호 = 최적의 정답을 찾은 순간</small></div>
+      <div class="tnote"><div class="tn-h">🛠️ 실습 도구</div><div class="tn-b">
+        <p><b>Teachable Machine</b>(가위·바위·보 학습)으로 AI가 헷갈리다 점점 정확해지는 과정을 보여주면 “오차를 줄여 바닥으로 내려가는 것”과 연결됩니다. <b>엑셀 ‘해 찾기(Solver)’</b>로 y=x² 최솟값을 자동으로 찾는 모습도 경사하강법과 똑같아요.</p>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🎯</span> 그래서 AI는 미분을 ‘언제’ 쓸까?</h3>
+      <p><b>학습할 때(훈련)</b>는 미분이 심장처럼 쉬지 않고 돌아가고, <b>대화할 때(사용)</b>는 이미 배운 값으로 계산만 합니다. 미분은 “틀린 정도(오차)를 가장 빨리 줄이는 방향”을 알려주는 <b>나침반</b>이에요.</p>
+      <div class="grid2">
+        <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:14px;line-height:1.7">🎯 <b>다트 비유</b><small style="color:#4a5568">① 던진다 → ② 정답에서 얼마나 빗나갔는지 본다(오차) → ③ “오른쪽 위로 살짝”이라는 감(미분)으로 조준을 고친다 → ④ 다시 던진다. 무수히 반복하면 명중!</small></div>
+        <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:14px;line-height:1.7">✍️ <b>다음 단어 맞히기</b><small style="color:#4a5568">“하늘이 정말 ___”의 정답은 ‘파랗다’. 처음엔 ‘무겁다’라고 틀림(오차) → 미분이 어느 값을 키우고 줄일지 방향을 알려줌 → 조금씩 수정. 문장 수십억 개 반복 → ‘파랗다’를 자연스럽게 맞힘!</small></div>
+      </div>
+      <p class="note" style="margin-top:12px">💡 넷플릭스 추천·주가 예측·이미지 인식도 전부 <b>“미분으로 오차 줄이기”</b>로 학습됩니다. 그래서 미분이 현대 AI의 가장 근본 엔진이에요.</p>
+    </div>
+
+    <details class="card moredetails">
+      <summary>🔎 더 알아보기 — 넷플릭스·주가·이미지 인식도 ‘미분으로 오차 줄이기’로 배운다</summary>
+      <div class="md-body">
+        <p><b>공통 요리법:</b> ① 일단 예측한다 → ② 실제 정답과 비교해 <b>오차</b>를 잰다 → ③ <b>미분</b>으로 “내부 숫자들을 어느 방향으로 바꿔야 오차가 줄지” 알아낸다 → ④ 그만큼 살짝 고친다 → ⑤ 데이터를 바꿔가며 무수히 반복. 달라지는 건 “무엇을 예측하고, 오차를 어떻게 재느냐”뿐입니다.</p>
+        <div class="md-ex"><b>🖼️ 이미지 인식</b><br>고양이 사진에 “고양이 60%”라고 답하면, 정답(100%)과의 차이가 오차. 미분이 “뾰족한 귀·수염에 반응하는 숫자는 키우고, 강아지 쪽으로 기운 숫자는 줄여”라고 방향을 알려줍니다. 사진 수백만 장 반복 → 95% 확신. (1차시의 ‘사진=숫자 행렬’이 계산을 거쳐 확률이 되고, 그 오차를 미분으로 줄이는 것)</div>
+        <div class="md-ex"><b>📈 주가·매출 예측</b><br>“광고비 200만 원 → 매출 410만 원”이라 예측했는데 실제 404만 원이면 6만 원이 오차. 예측선 <b>y=ax+b</b>에서 미분이 “기울기 a는 조금 낮추고 b는 조금 올려”라고 안내 → 점들을 가장 잘 지나는 ‘마법의 선’으로 수렴. (4-2 추세선이 대신 해준 그 과정)</div>
+        <div class="md-ex"><b>🎬 넷플릭스 추천</b><br>사람·영화를 좌표 위 점(취향)으로 두는데, 처음엔 아무렇게나 찍혀 있어요. “내가 이 영화에 별 5개” 정답인데 AI가 “3점”이라 예측하면 2점이 오차. 미분이 “이 사람 점과 이 영화 점을 조금 더 가깝게 당겨”라고 방향을 줘 좌표를 이동 → 취향 비슷한 사람·영화끼리 뭉침 → 그게 ‘당신을 위한 추천’. (3차시의 거리·취향 지도가 이렇게 학습됩니다)</div>
+        <p class="note">👉 셋 다 “예측 → 오차 → 미분으로 방향 잡기 → 조정”의 무한 반복이고, 미분은 늘 <b>오차 골짜기의 내리막 방향</b>을 가리키는 나침반 역할만 합니다. 예측 대상이 사진 라벨이냐, 매출 숫자냐, 취향 점수냐만 다를 뿐이에요.</p>
+      </div>
+    </details>
+
+    <div class="trend">
+      <span class="th">➕ 2026 트렌드 · AI 에이전트</span>
+      <p>요즘 화제인 <b>AI 에이전트</b>는 “스스로 여러 단계를 계획하고 실행하는 AI”입니다. 방금 본 경사하강법처럼, 에이전트도 <b>목표(최적점)를 향해 한 걸음씩 스스로 판단하며</b> 나아가죠. <b>최적화 수학</b>이 곧 에이전트의 두뇌인 셈입니다.</p>
+    </div>
+
+    <div class="takeaway" style="background:linear-gradient(120deg,#5a3c10,#8a5a1c)">
+      <h4>오늘의 핵심 3</h4>
+      <div class="row3">
+        <div><b style="color:#ffd591">① 학습 = 골짜기 여행</b><br>정답이라는 바닥을 찾아가는 과정.</div>
+        <div><b style="color:#ffd591">② 미분 = 나침반</b><br>어느 방향이 내리막인지 알려준다.</div>
+        <div><b style="color:#ffd591">③ 기울기=0 → 천재</b><br>미분값이 0이면 공부 끝, 최적의 정답!</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 3차시 : 인공지능의 판단 ============ -->
+<section class="lesson" id="l3" data-tab="l3">
+  <div class="wrap">
+    <div class="lesson-head">
+      <div class="badge" style="background:linear-gradient(135deg,#12a594,#3fd0bc)">3<br>차시</div>
+      <div>
+        <h2>인공지능의 판단 — 마법에서 방법으로</h2>
+        <div class="tagline">⚖️ 거리 · 분류 · 확률 &nbsp;|&nbsp; “넷플릭스는 어떻게 내 마음을 알았을까?”</div>
+      </div>
+    </div>
+    <div class="goal" style="border-color:var(--judge)">
+      <b>학습목표</b>
+      <b>두 점 사이의 거리 공식</b>으로 유사성을 계산해 추천·군집화·분류하는 원리를 이해하고, AI가 <b>확률</b>로 판단함을 설명한다.
+    </div>
+    <div class="hook"><p class="q">🎬 넷플릭스는 어떻게 <span style="color:var(--judge)">내 마음을 알았을까요?</span> 비밀은 ‘취향 지도’ 위의 거리에 있습니다.</p>
+      <div class="xbadges"><span class="xbadge">🎓 두 점 사이의 거리</span><span class="xbadge">🎓 일차함수·일차부등식의 영역</span><span class="xbadge">🎓 확률·조건부확률</span></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🧭</span> 인공지능의 판단, 이렇게 진행돼요</h3>
+      <p>이 차시는 세 단계로 흘러갑니다. <b>거리</b>로 비슷한 걸 묶고 → <b>선</b>으로 서로 다른 걸 나누고 → <b>확률</b>로 최종 판단해요.</p>
+      <div class="roadmap">
+        <div class="rm-step" style="border-top-color:#12a594"><div class="rm-n" style="background:#12a594">1</div><b>거리</b><span>가까운 것끼리<br>추천 · 군집(Clustering)</span></div>
+        <div class="rm-arrow">→</div>
+        <div class="rm-step" style="border-top-color:#3b6ef5"><div class="rm-n" style="background:#3b6ef5">2</div><b>선</b><span>서로 다른 것 나누기<br>분류(Classification)</span></div>
+        <div class="rm-arrow">→</div>
+        <div class="rm-step" style="border-top-color:#f39a2b"><div class="rm-n" style="background:#f39a2b">3</div><b>확률</b><span>단정 대신 신뢰도로<br>최종 판단</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🗺️</span> 비밀은 ‘취향 지도’에 있습니다</h3>
+      <p>인공지능은 우리의 취향을 거대한 <b>좌표평면(취향 지도)</b> 위에 점으로 찍습니다. 지도 위에서 <b>거리가 가까울수록 취향이 비슷</b>하다고 판단하죠. 이때 쓰는 것이 바로 고등학교에서 배운 <b>두 점 사이의 거리 공식</b>입니다.</p>
+      <div class="mathbox">d = √<span class="rad">(x₂ − x₁)² + (y₂ − y₁)²</span><small>교과서 속 이 공식이 수십억 달러 가치 추천 알고리즘의 핵심입니다.</small></div>
+    </div>
+
+    <!-- LAB : 취향지도 거리 계산기 -->
+    <div class="lab" style="background:linear-gradient(180deg,#f6fffd,#e9faf6)">
+      <span class="lab-tag" style="color:var(--judge);background:var(--judge-soft)">🧪 체험 · 가장 가까운 취향 이웃 찾기</span>
+      <p style="margin-top:0">지도를 <b>클릭</b>해 ‘나의 취향 점’을 찍어 보세요. AI가 거리 공식으로 <b>가장 가까운 이웃(취향 저격 추천)</b>을 찾아 줍니다.</p>
+      <div style="text-align:center">
+        <canvas id="tasteCv" width="520" height="420" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:520px;cursor:crosshair"></canvas>
+      </div>
+      <div id="tasteResult" style="text-align:center;margin-top:14px;font-weight:800;color:var(--muted)">지도를 클릭하면 나와 가장 취향이 비슷한 콘텐츠를 찾아드려요.</div>
+      <div id="tasteList" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🎯</span> 한 걸음 더 — K-최근접 이웃(KNN)</h3>
+      <p>새로 가입한 <b>고객(❓)</b>이 <b>💎 단골</b>이 될지, <b>🌱 금방 떠날 뜨내기</b>일지 어떻게 알까요? 특징(구매액·방문 빈도)이 <b>비슷한(가까운) 기존 고객 K명</b>을 찾아, 그들의 <b>다수결</b>로 정하면 돼요 — 이게 <b>KNN</b>이에요.</p>
+      <p class="note">‘가깝다’는 건 앞에서 배운 <b>두 점 사이 거리 공식</b>으로 재요. 그래서 <b>딱 1명</b>만 보고 따라간 ‘최근접 이웃 추천’은 사실 <b>K=1인 KNN</b>이었던 거죠.</p>
+      <div class="mkt-link">🛒 <b>마케팅 연결</b> — 우리 제품을 산 고객과 <b>가장 닮은(가까운) K명</b>에게 광고하면 살 확률이 높아요 — 이게 <b>유사 타겟(Lookalike) 확장 광고</b>랍니다.</div>
+      <div class="mathbox" style="font-size:14.5px">① d = √<span class="rad">(x₂−x₁)² + (y₂−y₁)²</span>로 거리 계산 &nbsp;→&nbsp; ② 가까운 K개 &nbsp;→&nbsp; ③ 다수결로 분류</div>
+      <div class="lab" style="margin:6px 0 0">
+        <span class="lab-tag" style="color:var(--judge);background:var(--judge-soft)">🧪 체험 · K개 이웃에게 물어보기</span>
+        <p style="margin-top:0"><b>❓ = 아직 유형을 모르는 새 고객</b>이에요. 이 고객이 💎단골일지 🌱뜨내기일지, <b>비슷한 이웃 고객에게 물어서</b> 정합니다. 아래 두 가지를 바꿔보며 관찰해요:</p>
+        <div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;line-height:1.9;margin-bottom:14px">
+          📍 <b>❓ 위치 옮기기 (지도 클릭)</b> — 구매액·방문이 <b>많은 쪽(💎단골 무리)</b>에 놓으면 단골로, <b>적은 쪽(🌱뜨내기 무리)</b>에 놓으면 뜨내기로 분류돼요. 딱 <b>가운데(경계)</b>에 놓으면 헷갈리는 것도 확인!<br>
+          🔢 <b>이웃 수 K 바꾸기</b> — “몇 명에게 물어볼까?”예요. K=1이면 제일 가까운 <b>1명</b>만, K=7이면 가까운 <b>7명</b>에게 물어 다수결! 경계 근처에선 K에 따라 답이 바뀌기도 해요.
+        </div>
+        <p class="note" style="margin-top:0">🟢 초록 원으로 표시된 이웃들이 지금 ‘투표 중’인 K명이에요. 점선은 ❓가 “누구에게 묻는지”를 보여줘요.</p>
+        <div class="grid2" style="align-items:start">
+          <div style="text-align:center"><canvas id="knnCv" width="440" height="400" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:440px;cursor:crosshair"></canvas></div>
+          <div>
+            <label class="note">이웃 수 K = <b id="knnKv">3</b></label>
+            <input type="range" id="knnK" min="1" max="7" step="2" value="3" style="accent-color:var(--judge)">
+            <div class="kpi card" style="margin:16px 0 0;padding:16px"><div class="l">예측 결과</div><div class="n" id="knnPred" style="color:var(--judge)">—</div></div>
+            <div id="knnVote" class="note" style="margin-top:8px"></div>
+            <p class="note" style="margin-top:8px">💡 K를 바꾸면 결과가 달라질 수 있어요. 경계 근처의 점일수록 K에 민감하답니다!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🔀</span> 같은 ‘거리’, 다른 목적 — 지도학습 vs 비지도학습</h3>
+      <p>KNN과 군집화는 <b>둘 다 거리 공식을 바탕</b>으로 하지만, 목적이 달라요.</p>
+      <div class="mkt-link">🛒 <b>마케팅 연결</b> — <b>군집화 = 고객 세분화(Segmentation)</b>. 비슷한 고객끼리 묶어 그룹별로 다른 메시지를 보내요. (지도학습은 “이 고객이 살까?”를 예측)</div>
+      <div class="grid2">
+        <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:16.5px;line-height:1.75">🏷️ <b style="color:var(--judge)">KNN = 지도학습(분류)</b><small style="color:#4a5568;font-size:15px">정답표(라벨)가 있는 이웃들에게 <b>“투표”</b>시켜 새 점을 분류. → 앞의 ‘최근접 이웃 추천 / KNN’ 체험이 여기에 해당해요.</small></div>
+        <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:16.5px;line-height:1.75">🧩 <b style="color:var(--judge)">군집화 = 비지도학습</b><small style="color:#4a5568;font-size:15px">정답표 <b>없이</b> 가까운 것끼리 <b>스스로 묶기</b>. → 바로 아래 ‘흩어진 점 군집 찾기’ 체험이 여기에 해당해요.</small></div>
+      </div>
+    </div>
+
+    <div class="lab" style="background:linear-gradient(180deg,#f6fffd,#e9faf6)">
+      <span class="lab-tag" style="color:var(--judge);background:var(--judge-soft)">🧪 체험 · 흩어진 점에서 군집(그룹) 찾기</span>
+      <p style="margin-top:0">그냥 흩어져 보이는 점들이죠? <b>‘거리 기준’</b> 슬라이더를 올려 보세요. <b>기준보다 가까운 점끼리 이어지며</b> 숨어 있던 그룹(군집)이 드러납니다 — 이것이 <b>군집화(Clustering)</b>예요.</p>
+      <div class="grid2" style="align-items:start">
+        <div style="text-align:center"><canvas id="cluCv" width="440" height="400" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:440px"></canvas></div>
+        <div>
+          <label class="note">거리 기준 = <b id="cluDv">0.6</b></label>
+          <input type="range" id="cluD" min="0.5" max="6" step="0.1" value="0.6" style="accent-color:var(--judge)">
+          <div class="kpi card" style="margin:16px 0 0;padding:16px"><div class="l">발견된 그룹 수</div><div class="n" id="cluN" style="color:var(--judge)">—</div></div>
+          <div id="cluMsg" class="note" style="margin-top:8px"></div>
+          <div class="mathbox" style="font-size:13.5px;margin-top:12px">거리 기준 ↑ → 더 많이 이어져 큰 그룹<small>같은 데이터라도 ‘어떤 기준’을 잡느냐에 따라 그룹이 달라져요. 정답이 하나가 아니라는 게 군집화의 특징!</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">✂️</span> 분류 = 세상을 나누는 ‘선’ 긋기</h3>
+        <p><b>구매할 고객</b>과 <b>안 살 고객</b>처럼 두 그룹이 섞여 있을 때, AI는 둘을 가장 잘 나누는 <b>하나의 직선(일차함수)</b>을 긋습니다. 선을 기준으로 위/아래로 그룹이 나뉘죠 — <b>일차부등식의 영역</b> 개념과 같아요.</p>
+      <div class="mkt-link">🛒 <b>마케팅 연결</b> — 이 ‘선’이 <b>떠날 고객 vs 남을 고객</b>을 가르는 <b>이탈 예측선</b>이 돼요. 이탈 위험 쪽 고객에겐 할인 쿠폰을 보내 붙잡죠!</div>
+        <div class="chips">
+          <span class="pill" style="background:var(--judge-soft);color:var(--judge)">군집화 Clustering</span>
+          <span class="pill" style="background:var(--judge-soft);color:var(--judge)">분류 Classification</span>
+        </div>
+      </div>
+
+<div class="lab" style="background:linear-gradient(180deg,#f6fffd,#e9faf6)">
+      <span class="lab-tag" style="color:var(--judge);background:var(--judge-soft)">🧪 체험 · 직접 선을 그어 분류하기</span>
+      <p style="margin-top:0">🍰 디저트파와 🌶️ 매운맛파 친구들이 섞여 있어요. <b>기울기</b>와 <b>위치</b> 슬라이더로 <b>직선 하나</b>를 움직여 두 무리를 나눠 보세요! (선 위쪽 = 디저트파, 아래쪽 = 매운맛파)</p>
+      <div class="grid2" style="align-items:start">
+        <div style="text-align:center">
+          <canvas id="clsCv" width="440" height="400" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:440px"></canvas>
+        </div>
+        <div>
+          <label class="note">기울기 a = <b id="clsAv">0.0</b></label>
+          <input type="range" id="clsA" min="-1" max="3" step="0.1" value="0" style="accent-color:var(--judge)">
+          <label class="note" style="margin-top:10px;display:block">위치(절편) b = <b id="clsBv">3.0</b></label>
+          <input type="range" id="clsB" min="-3" max="7" step="0.1" value="3" style="accent-color:var(--judge)">
+          <div class="kpi card" style="margin:16px 0 0;padding:16px"><div class="l">분류 정확도</div><div class="n" id="clsAcc" style="color:var(--judge)">—</div></div>
+          <div id="clsMsg" class="note" style="margin-top:8px"></div>
+          <details class="cls-reveal" style="margin-top:12px">
+            <summary>🤖 AI의 최적선이 궁금하다면?</summary>
+            <button class="btn sm" id="clsAuto" style="margin-top:10px;background:var(--judge)">AI에게 최적선 맡기기</button>
+          </details>
+          <div class="mathbox" style="font-size:14px;margin-top:12px">경계선: y = <span id="clsEq">0.0·x + 3.0</span><small>점이 선보다 위면 🐱, 아래면 🐶 — 바로 일차부등식의 영역!</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🧩</span> 논리 게이트, 선 하나로 나눌 수 있을까?</h3>
+      <p>컴퓨터의 기본 판단인 <b>논리 게이트(AND·OR·XOR)</b>를 좌표 위 점으로 나타냈어요. <b>검은 점 ●=결과 1</b>, <b>흰 점 ○=결과 0</b>. 아래에서 <b>직선 하나</b>로 ●와 ○를 나눠 보세요!</p>
+
+      <div class="lab" style="margin:6px 0 0">
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn ghost sm gate-tab" data-g="AND">AND 게이트</button>
+          <button class="btn ghost sm gate-tab" data-g="OR">OR 게이트</button>
+          <button class="btn ghost sm gate-tab" data-g="XOR">XOR 게이트</button>
+        </div>
+        <p id="gateDesc" class="note" style="text-align:center;margin:0 0 6px"></p>
+        <div class="grid2" style="align-items:start">
+          <div style="text-align:center"><canvas id="gateCv" width="380" height="360" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:380px"></canvas></div>
+          <div>
+            <div id="gateTable"></div>
+            <label class="note" style="margin-top:14px;display:block">기울기 a = <b id="gateAv">0.0</b></label>
+            <input type="range" id="gateA" min="-4" max="4" step="0.1" value="0" style="accent-color:#e2683b">
+            <label class="note" style="margin-top:8px;display:block">위치 b = <b id="gateBv">0.5</b></label>
+            <input type="range" id="gateB" min="-1.5" max="2.5" step="0.1" value="0.5" style="accent-color:#e2683b">
+            <div class="kpi card" style="margin:12px 0 0;padding:14px"><div class="l">맞힌 개수</div><div class="n" id="gateAcc" style="color:#e2683b">—</div></div>
+            <div id="gateMsg" class="note" style="margin-top:8px"></div>
+            <div id="gateAnsWrap" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hook" style="background:linear-gradient(135deg,#fff3e0,#ffe9d6);border-color:#ffd9a8;margin-top:18px">
+        <p class="q">🤔 <b>XOR</b>은 아무리 선을 돌려도 하나는 꼭 틀리죠? 여러분이라면 <span style="color:#b5721a">이 점들을 어떻게 나누</span>시겠어요? 잠깐 고민해 보세요. 💭</p>
+      </div>
+      <p class="note">바로 이 XOR 문제를 <b>직선 하나로 못 풀어서</b>, 한때 인공지능 연구가 얼어붙은 <b>‘AI의 겨울’(1969)</b>이 오기도 했답니다.</p>
+
+      <details class="cls-reveal" style="margin-top:18px">
+        <summary>🧠 막막하다면 — 생각의 전환 (성냥개비 퍼즐)</summary>
+        <p style="margin-top:10px"><b>성냥개비 6개</b>로 <b>정삼각형 4개</b>를 만들 수 있을까요? 평면(2차원)에서는 아무리 배치해도 안 됩니다. 하지만 <b>발상을 바꾸면</b> 가능해요. XOR도 똑같아요 — <b>평면 위 선 하나</b>에 갇히지 말고 생각을 바꿔 보세요!</p>
+        <div style="text-align:center;margin:8px 0"><svg width="150" height="66" viewBox="0 0 150 66" style="max-width:100%"><g stroke="#1b2536" stroke-width="3"><line x1="15" y1="22" x2="15" y2="60"/><line x1="40" y1="22" x2="40" y2="60"/><line x1="65" y1="22" x2="65" y2="60"/><line x1="90" y1="22" x2="90" y2="60"/><line x1="115" y1="22" x2="115" y2="60"/><line x1="140" y1="22" x2="140" y2="60"/></g><g fill="#1b2536"><circle cx="15" cy="16" r="6"/><circle cx="40" cy="16" r="6"/><circle cx="65" cy="16" r="6"/><circle cx="90" cy="16" r="6"/><circle cx="115" cy="16" r="6"/><circle cx="140" cy="16" r="6"/></g></svg><div class="note">6개의 성냥개비 → 정삼각형 4개?</div></div>
+        <details class="cls-reveal" style="margin-top:10px">
+          <summary>성냥개비 정답 보기</summary>
+          <div style="text-align:center;margin-top:10px"><svg width="180" height="165" viewBox="0 0 180 165" style="max-width:100%"><g stroke="#1b2536" stroke-width="3" fill="none" stroke-linecap="round"><line x1="25" y1="148" x2="155" y2="148"/><line x1="25" y1="148" x2="95" y2="105"/><line x1="155" y1="148" x2="95" y2="105"/><line x1="90" y1="18" x2="25" y2="148"/><line x1="90" y1="18" x2="155" y2="148"/><line x1="90" y1="18" x2="95" y2="105"/></g><g fill="#1b2536"><circle cx="90" cy="18" r="8"/><circle cx="25" cy="148" r="8"/><circle cx="155" cy="148" r="8"/><circle cx="95" cy="105" r="8"/></g></svg><p class="note" style="max-width:420px;margin:6px auto 0">평면을 벗어나 <b>3차원(삼각뿔)</b>으로 쌓으면 정삼각형 4개 완성! <b>차원을 높이거나 방법을 바꾸는 것</b>이 열쇠예요.</p></div>
+        </details>
+      </details>
+
+      <details class="cls-reveal" style="margin-top:12px">
+        <summary>💡 다층 퍼셉트론 보기</summary>
+        <h3 style="margin-top:10px"><span class="em">💡</span> 답 — 선을 ‘여러 개’ 긋는다</h3>
+        <p>선 하나로 안 되면, <b>선을 여러 개</b> 쓰면 됩니다. 아래처럼 <b>두 개의 선(위·아래)</b>으로 가운데 ‘띠’를 만들면, ●(가운데)와 ○(바깥)가 깔끔히 나뉘어요!</p>
+        <div style="text-align:center;margin:8px 0"><svg width="220" height="200" viewBox="0 0 220 200" style="max-width:100%"><rect x="10" y="72" width="200" height="66" fill="rgba(226,104,59,.09)"/><polygon points="110,25 185,105 110,185 35,105" fill="none" stroke="#1b2536" stroke-width="2.5"/><line x1="10" y1="72" x2="210" y2="72" stroke="#e2683b" stroke-width="3" stroke-dasharray="8 6"/><line x1="10" y1="138" x2="210" y2="138" stroke="#e2683b" stroke-width="3" stroke-dasharray="8 6"/><circle cx="110" cy="25" r="11" fill="#fff" stroke="#1b2536" stroke-width="2.5"/><circle cx="110" cy="185" r="11" fill="#fff" stroke="#1b2536" stroke-width="2.5"/><circle cx="35" cy="105" r="11" fill="#1b2536"/><circle cx="185" cy="105" r="11" fill="#1b2536"/></svg><div class="note">두 개의 선으로 만든 ‘띠’ → XOR 분류 성공</div></div>
+        <p>이렇게 판단을 <b>여러 층으로 쌓아</b> 여러 선을 조합한 것이 <b>다층 퍼셉트론</b> — 층이 깊어졌다 해서 <b>딥(Deep)러닝</b>이에요.</p>
+        <div id="mlpImgSlot" class="mlp-slot">🖼️ 선생님의 ‘다층 퍼셉트론’ 이미지를 넣을 자리 (파일로 첨부해 주시면 교체)</div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🕰️</span> AI의 겨울과 봄 — 퍼셉트론에서 딥러닝까지</h3>
+      <p>XOR을 직선 하나로 못 풀어 인공지능이 얼어붙었던 시기, <b>‘AI의 겨울’</b>. 과학자들은 이 겨울을 어떻게 넘겼을까요? 답은 <b>“퍼셉트론(선)을 여러 층으로 쌓자!”</b>였습니다.</p>
+      <div class="dimgrid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="dimcard" style="--dc:#3b6ef5"><div class="tl-year" style="background:#3b6ef5">1957</div><div class="dt">퍼셉트론 탄생</div><p>선 하나로 AND·OR을 척척! AI의 <b>황금기</b>.</p></div>
+        <div class="dimcard" style="--dc:#e2683b"><div class="tl-year" style="background:#e2683b">1969</div><div class="dt">XOR 충격</div><p>선 하나론 XOR 불가(민스키) → <b>‘AI의 겨울’</b>.</p></div>
+        <div class="dimcard" style="--dc:#f39a2b"><div class="tl-year" style="background:#f39a2b">1980s</div><div class="dt">다층 퍼셉트론</div><p>선을 <b>여러 층</b>으로 쌓아 XOR 해결! 봄이 왔다.</p></div>
+        <div class="dimcard" style="--dc:#12a594"><div class="tl-year" style="background:#12a594">현재</div><div class="dt">딥러닝 시대</div><p>층을 수백~수천 개! <b>‘딥 = 깊다’</b>.</p></div>
+      </div>
+    </div>
+
+        <div class="card">
+      <h3><span class="em">🧩</span> 다리 놓기 — ‘퍼셉트론 1개’에서 ‘다층 퍼셉트론’으로</h3>
+      <p>앞의 <b>XOR 문제</b>와 아래 <b>‘깊은 신경망’</b> 사이를 잇는 핵심 연결고리를 정리해요. 세 단계면 됩니다.</p>
+      <div class="grid2" style="align-items:stretch">
+        <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:14.5px;line-height:1.75">
+          <b style="color:var(--judge)">① 퍼셉트론 1개 = 뉴런 1개 = 선 1개</b><small style="color:#4a5568">여러 입력에 <b>가중치를 곱해 더하고(Σ)</b>, 그 값이 <b>임계값</b>을 넘으면 1·아니면 0을 내요. 좌표평면에선 이게 <b>직선 하나로 나누는 것</b>과 똑같습니다. 그래서 AND·OR은 퍼셉트론 <b>1개</b>로 풀렸죠!</small>
+        </div>
+        <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:14.5px;line-height:1.75">
+          <b style="color:var(--judge)">② XOR = 선 1개론 부족 → 퍼셉트론 여러 개</b><small style="color:#4a5568">XOR은 직선 하나로 못 나눴어요. 그럼 퍼셉트론(선)을 <b>2개</b> 써서 — <b>1층</b>에서 각자 선을 하나씩 긋고, <b>2층</b>에서 그 두 답을 <b>종합</b>하면? 드디어 XOR이 풀립니다!</small>
+        </div>
+      </div>
+      <div style="text-align:center;margin:14px 0 6px"><svg width="380" height="150" viewBox="0 0 380 150" style="max-width:100%"><g stroke="#c7cfdd" stroke-width="2"><line x1="45" y1="40" x2="188" y2="75"/><line x1="45" y1="110" x2="188" y2="75"/><line x1="214" y1="75" x2="300" y2="75"/></g><text x="112" y="42" fill="#8b5cf6" font-size="12" font-weight="700">×가중치</text><text x="112" y="112" fill="#8b5cf6" font-size="12" font-weight="700">×가중치</text><g><circle cx="45" cy="40" r="18" fill="#3b6ef5"/><text x="45" y="45" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">x₁</text><circle cx="45" cy="110" r="18" fill="#3b6ef5"/><text x="45" y="115" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">x₂</text></g><circle cx="190" cy="75" r="26" fill="#12a594"/><text x="190" y="81" fill="#fff" font-size="20" font-weight="800" text-anchor="middle">Σ</text><circle cx="320" cy="75" r="20" fill="#f39a2b"/><text x="320" y="80" fill="#fff" font-size="14" font-weight="800" text-anchor="middle">0/1</text></svg><div class="note" style="max-width:460px;margin:6px auto 0">퍼셉트론 1개: 입력들 × 가중치 → 더함(Σ) → 임계값 넘으면 1, 아니면 0 = <b>선 하나</b>를 긋는 판단기</div></div>
+      <p class="note" style="margin-top:8px">③ 이렇게 <b>여러 퍼셉트론을 층(層)으로 연결</b>한 것이 <b>다층 퍼셉트론</b>이에요. 층을 더 쌓을수록 더 복잡한 판단을 하고요 — 그 변화를 아래에서 직접 확인해 봐요! 👇</p>
+    </div>
+
+<div class="card">
+      <h3><span class="em">🧱</span> 체험 · 층을 쌓을수록 깊어지는 신경망 (다층 퍼셉트론)</h3>
+      <p>퍼셉트론(뉴런)을 <b>여러 층으로 쌓은 것</b>이 다층 퍼셉트론이에요. 아래 <b>은닉층 수</b>를 늘려 보세요 — 층이 깊어질수록 더 복잡한 판단을 할 수 있어요!</p>
+      <div class="lab" style="margin:6px 0 0">
+        <div style="text-align:center"><canvas id="mlpCv" width="560" height="300" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:560px"></canvas></div>
+        <div style="max-width:420px;margin:14px auto 0">
+          <label class="note">신경망 깊이 (은닉층 수) = <b id="mlpLv">1</b></label>
+          <input type="range" id="mlpL" min="0" max="3" step="1" value="1" style="accent-color:var(--judge)">
+        </div>
+        <div id="mlpMsg" style="text-align:center;margin-top:12px;font-weight:800;font-size:15px;min-height:24px"></div>
+      </div>
+      <p class="note" style="margin-top:14px">🌊 이렇게 층을 <b>수백·수천 개</b>까지 깊게 쌓은 것이 바로 <b>딥러닝</b>('딥=깊다'). 층이 깊을수록 고양이·강아지처럼 <b>복잡하게 뒤섞인 데이터</b>도 척척 나눠요.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🎲</span> AI는 ‘확률’로 판단한다</h3>
+        <p>AI는 “100% 고양이!”라고 단정하지 않습니다. 대신 <b>“고양이 95%, 강아지 5%”</b>처럼 확률로 신뢰도를 표현하죠. 스팸 필터도 ‘광고’ 같은 단어가 있을 때 <b>스팸일 확률(조건부 확률)</b>을 계산해 90%를 넘으면 걸러냅니다.</p>
+      <div class="mkt-link">🛒 <b>마케팅 연결</b> — “이 고객이 구매할 확률 70%”처럼 <b>확신이 아닌 확률로 타겟팅</b>해요. 확률 높은 고객부터 공략하고, 광고비 낭비 위험을 관리합니다.</div>
+        <div class="mathbox" style="font-size:15px">P(스팸 | ‘광고’ 포함) &gt; 90% → 스팸함으로</div>
+        <p class="note" style="margin-top:12px">🖐️ AI가 확률로 판단하는 걸 직접 학습시켜 볼까요? 사진 몇 장으로 나만의 분류 AI를 만들어 보세요.</p>
+        <a href="https://teachablemachine.withgoogle.com/train/image" target="_blank" rel="noopener" class="btn sm" style="display:inline-flex;align-items:center;gap:6px;background:var(--judge);text-decoration:none;margin-top:4px">🚀 티처블 머신으로 직접 학습시키기 ↗</a>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🎲</span> 한 걸음 더 — 베이즈 정리 기초</h3>
+      <p>스팸 필터도, 쇼핑몰 <b>리타겟팅 광고</b>도 원리는 같아요 — <b>베이즈 정리(조건부 확률)</b>. 새로운 <b>단서(행동)</b>를 보고 확률을 <b>업데이트</b>하는 거죠. 여기선 “<b>장바구니에 담은 고객, 진짜 살까?</b>”를 직접 세어 봅니다.</p>
+      <div class="mkt-link">🛒 <b>마케팅 연결</b> — 고객이 <b>‘장바구니에 담음’</b>이라는 단서를 보이면 구매 확률을 <b>업데이트</b> — 바로 그 순간 리타겟팅 광고를 띄우는 게 이 원리예요.</div>
+      <div class="mathbox" style="font-size:14px">P(구매 | 장바구니 담음) = P(담음 | 구매) · P(구매) ÷ P(담음)<small>‘장바구니에 담기’라는 단서를 보면 구매 확률을 갱신한다 — 이것이 베이즈!</small></div>
+      <div class="lab" style="margin:6px 0 0">
+        <span class="lab-tag" style="color:var(--judge);background:var(--judge-soft)">🧪 체험 · 고객 100명으로 세어보는 구매 확률</span>
+        <p style="margin-top:0">어려운 확률식 대신 <b>고객 100명</b>으로 직접 세어 봐요! 🛒 표시는 <b>장바구니에 담은</b> 고객이에요.</p>
+        <div class="grid2" style="align-items:start">
+          <div style="text-align:center">
+            <div id="bzGrid" class="bzgrid"></div>
+            <button class="btn ghost sm" id="bzFilter" style="margin-top:10px">🔍 장바구니 담은 고객만 보기</button>
+            <div class="note" style="margin-top:8px">🟩 실제 구매자 · ⬜ 구경만 · 🛒 장바구니 담음</div>
+          </div>
+          <div>
+            <label class="note">고객 100명 중 실제 <b>구매자</b> = <b id="bzBuyV">20명</b></label>
+            <input type="range" id="bzBuy" min="5" max="60" step="1" value="20" style="accent-color:#12a594">
+            <label class="note" style="margin-top:10px;display:block"><b>구매자</b> 중 장바구니 담는 비율 = <b id="bzB1v">90%</b></label>
+            <input type="range" id="bzB1" min="30" max="100" step="1" value="90" style="accent-color:#12a594">
+            <label class="note" style="margin-top:10px;display:block"><b>구경만 한 사람</b> 중 장바구니 담는 비율 = <b id="bzB0v">20%</b></label>
+            <input type="range" id="bzB0" min="0" max="60" step="1" value="20" style="accent-color:#8a94a6">
+            <div class="kpi card" style="margin:14px 0 0;padding:16px"><div class="l">장바구니에 담았을 때 → 구매할 확률</div><div class="n" id="bzPost" style="color:var(--judge)">—</div></div>
+            <div id="bzCount" class="note" style="margin-top:8px"></div>
+            <div id="bzDec" style="text-align:center;margin-top:6px;font-weight:800"></div>
+          </div>
+        </div>
+      </div>
+    </div><div class="card">
+      <h3><span class="em">💡</span> 실전 연결 · 마케팅에서의 거리 <span class="note" style="font-weight:600">— 버튼을 눌러 보세요</span></h3>
+      <p>지금까지 배운 <b>거리</b>가 실제 마케팅에서 어떻게 쓰일까요? 아래 지도의 점 하나하나가 <b>고객(또는 상품)</b>이에요. 가로축은 <b>가격 취향(실용↔프리미엄)</b>, 세로축은 <b>활동성(저활동↔고활동)</b>. 버튼을 누르면 <b>‘거리’ 딱 하나로</b> 네 가지 마케팅 판단이 일어납니다.</p>
+      <div class="lab" style="background:linear-gradient(180deg,#f3fffb,#e7fbf4);margin-top:14px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px">
+          <button class="btn sm dm-btn dm-on" data-dm="reco">👥 끼리끼리 추천</button>
+          <button class="btn sm dm-btn" data-dm="assoc">🔗 연관 상품</button>
+          <button class="btn sm dm-btn" data-dm="churn">🎫 이탈 위험</button>
+          <button class="btn sm dm-btn" data-dm="anom">🚨 이상 탐지</button>
+        </div>
+        <div style="text-align:center">
+          <canvas id="dmCv" width="620" height="400" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:620px"></canvas>
+        </div>
+        <div id="dmDesc" class="mkt-link" style="margin-top:14px">👥 <b>끼리끼리 추천 (최근접 이웃)</b> — 제품을 산 ⭐ 고객과 <b>가장 가까운 이웃</b>일수록 취향이 비슷해 살 확률이 높아요. 그 이웃에게 추천 광고를 보냅니다.</div>
+      </div>
+      <div class="tnote"><div class="tn-h">🛠️ 실습 도구</div><div class="tn-b">
+        <p><b>Teachable Machine</b>으로 ‘엄마/아빠’ 얼굴을 학습시켜 분류를 체험하고, <b>Power BI ‘클러스터 찾기(자동 그룹화)’</b>로 거리가 가까운 데이터가 같은 색으로 묶이는 군집화를 보여주세요. Vibe 코딩으로 ‘좌표 거리 계산기(친구 찾기)’를 직접 만들어도 좋습니다.</p>
+      </div></div>
+    </div>
+
+    <div class="trend" style="background:linear-gradient(120deg,#fff3f4,#ffeef0); border-color:#ffd0d6">
+      <span class="th" style="color:#d63b57; background:#ffe0e5">➕ 2026 트렌드 · 추론 모델 & AI 윤리</span>
+      <p>AI가 <b>확률</b>로 판단한다는 건 곧 <b>틀릴 수도 있다</b>는 뜻입니다. 그래서 최신 <b>추론(reasoning) 모델</b>도 <b>환각(없는 사실을 지어냄)</b>과 <b>편향(데이터에 치우침)</b>이 생깁니다. AI의 답을 <b>비판적으로 검토</b>하는 힘이 중요한 이유예요.</p>
+    </div>
+
+    <div class="takeaway" style="background:linear-gradient(120deg,#0c4f47,#128b7c)">
+      <h4>오늘의 핵심 3</h4>
+      <div class="row3">
+        <div><b style="color:#8ff0dd">① 취향 = 좌표 점</b><br>세상의 모든 걸 지도 위 점으로 표현.</div>
+        <div><b style="color:#8ff0dd">② 가까움 = 유사함</b><br>거리 공식으로 추천·군집·분류.</div>
+        <div><b style="color:#8ff0dd">③ 판단 = 확률</b><br>단정이 아닌 확률로 유연하게 결정.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 4-1차시 : A/B 테스트 ============ -->
+<section class="lesson" id="l41" data-tab="mkt">
+  <div class="wrap">
+    <div class="lesson-head">
+      <div class="badge" style="background:linear-gradient(135deg,#8b5cf6,#a883ff)">4-1<br>차시</div>
+      <div>
+        <h2>A/B 테스트 — 감이 아닌 데이터로 결정하기</h2>
+        <div class="tagline">📊 클릭률(CTR) · 확률과 비율 &nbsp;|&nbsp; “당신의 감(感) vs 데이터(Data)”</div>
+      </div>
+    </div>
+    <div class="goal" style="border-color:var(--mkt)">
+      <b>학습목표</b>
+      <b>클릭률(CTR)</b> 개념으로 절대량이 아닌 <b>비율·확률</b>로 광고 효율을 비교하고, 성과에 비례해 예산을 배분하는 자동 의사결정을 설계한다.
+    </div>
+    <div class="hook"><p class="q">💡 광고 예산을 어디에 써야 할까요? <span style="color:var(--mkt)">감(感)이 아니라 데이터</span>로 결정하는 법.</p>
+      <div class="xbadges"><span class="xbadge">🎓 비율·백분율</span><span class="xbadge">🎓 확률적 사고</span></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🕵️</span> 함정 · 클릭 수만 보면 속는다</h3>
+      <p>당신은 쇼핑몰 팀장입니다. <b>A안(연예인 광고)</b>은 클릭 120회, <b>B안(일반인 후기)</b>은 105회. 클릭 수만 보면 A가 이긴 것 같죠? 하지만 <b>얼마나 많은 사람에게 노출됐는지</b>를 함께 봐야 진짜 효율을 알 수 있습니다.</p>
+      <div class="mathbox">클릭률 CTR(%) = (클릭 수 ÷ 노출 수) × 100<small>절대량이 아닌 ‘확률·비율’로 세상을 봐야 합니다.</small></div>
+    </div>
+
+    <!-- LAB : CTR 계산기 (토글 안에 숨김 — 실제 활동은 구글시트 사본으로) -->
+    <details class="cls-reveal" style="margin:8px 0 4px">
+    <summary style="color:var(--mkt);background:var(--mkt-soft)">🧪 자동 판정 데모 펼쳐보기 — 실제 활동은 구글시트 사본으로!</summary>
+    <div class="lab" style="background:linear-gradient(180deg,#fcfaff,#f4eeff);margin-top:10px">
+      <span class="lab-tag" style="color:var(--mkt);background:var(--mkt-soft)">🧪 체험 · 나만의 A/B 판정 알고리즘</span>
+      <p style="margin-top:0">노출·클릭 수를 바꿔 보세요. <b>CTR·판정·배정 예산</b>이 엑셀 수식처럼 자동으로 다시 계산됩니다. (총 예산 100만 원, CTR 비율로 배분)</p>
+      <table class="data" id="abTable">
+        <tr><th>구분</th><th>노출(명)</th><th>클릭(회)</th><th>클릭률 CTR</th><th>AI 판정</th><th>배정 예산(원)</th></tr>
+        <tr>
+          <td><b>A안</b><br><span class="note">연예인</span></td>
+          <td><input type="number" id="expA" value="2000"></td>
+          <td><input type="number" id="clkA" value="120"></td>
+          <td class="calc" id="ctrA">6.0%</td>
+          <td id="judgeA">–</td>
+          <td class="calc" id="budA">–</td>
+        </tr>
+        <tr>
+          <td><b>B안</b><br><span class="note">일반인</span></td>
+          <td><input type="number" id="expB" value="1500"></td>
+          <td><input type="number" id="clkB" value="105"></td>
+          <td class="calc" id="ctrB">7.0%</td>
+          <td id="judgeB">–</td>
+          <td class="calc" id="budB">–</td>
+        </tr>
+      </table>
+      <div class="grid2" style="margin-top:18px; align-items:center">
+        <canvas id="abChart" width="380" height="220" style="width:100%;max-width:380px"></canvas>
+        <div>
+          <div class="mathbox" style="font-size:14px;text-align:left">D2 = C2/B2 &nbsp;<span class="note" style="color:#9fe8d8">(CTR 계산)</span><br>
+          E2 = IF(D2&gt;D3,"증액","검토") <span class="note" style="color:#9fe8d8">(판정)</span><br>
+          F2 = 1000000×D2/(D2+D3) <span class="note" style="color:#9fe8d8">(예산)</span></div>
+          <p class="note" style="margin-top:10px">엑셀 IF 함수 하나로 컴퓨터가 스스로 판단하게 만드는 것 — 이것이 <b>자동 최적화 알고리즘</b>의 기초입니다. 광고가 1,000개여도 수식은 똑같이 작동합니다.</p>
+        </div>
+      </div>
+      <div id="abVerdict" style="text-align:center;margin-top:12px;font-weight:800"></div>
+    </div>
+    </details>
+
+    <a href="https://docs.google.com/spreadsheets/d/1J1Bi8R3JI7-z5M4wOUibP4sJpIKoJ2g_qU-QWqcssNs/copy" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none;margin:14px 0 4px;padding:16px 18px;border-radius:14px;background:linear-gradient(120deg,#0f9d58,#12b56a);color:#fff;box-shadow:var(--shadow)">
+      <span style="font-size:30px;line-height:1">📊</span>
+      <span style="flex:1">
+        <b style="font-size:16px;display:block">구글시트로 직접 해보기 — 나만의 A/B 판정 알고리즘 만들기</b>
+        <span style="font-size:13px;opacity:.96;display:block;margin-top:3px">클릭하면 내 구글드라이브에 <b>사본</b>이 생겨요. <code style="background:rgba(255,255,255,.22);padding:1px 5px;border-radius:4px">=C2/B2</code>로 클릭률, <b>IF</b>로 판정, <b>예산 수식</b>까지 직접 입력해 A안·B안을 판정해 보세요.</span>
+      </span>
+      <span style="font-weight:800;white-space:nowrap;background:rgba(255,255,255,.22);padding:9px 15px;border-radius:999px">사본 만들기 →</span>
+    </a>
+
+    <div class="card" style="margin-top:12px">
+      <h3 style="font-size:17px"><span class="em">📝</span> 구글시트 실습 3단계 — 스스로 해본 뒤 ‘수식 보기’로 확인하세요</h3>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:8px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--mkt);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">1</span>
+          <div style="flex:1">
+            <b>데이터 입력 &amp; 클릭률 계산</b>
+            <p class="note" style="margin:3px 0 7px">표에 노출·클릭 수를 입력하고 <b>D열(클릭률)</b>에 수식을 넣어요. 계산 뒤 <b>[%]</b> 서식 버튼을 누르면 비율로 보입니다.</p>
+            <details class="cls-reveal"><summary style="color:var(--mkt);background:var(--mkt-soft);font-size:13px">🔑 수식 보기</summary><code style="display:inline-block;margin-top:8px;background:#0e1524;color:#eaf0ff;padding:5px 11px;border-radius:7px;font-weight:700;font-family:ui-monospace,monospace">D2 =C2/B2</code></details>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--mkt);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">2</span>
+          <div style="flex:1">
+            <b>‘AI 판정’으로 자동 의사결정 구현하기</b>
+            <p class="note" style="margin:3px 0 7px"><b>IF 함수</b>로 어떤 광고에 예산을 증액할지 컴퓨터가 <b>스스로 판단</b>하게 만들어요. 이것이 바로 자동화된 의사결정의 핵심입니다.</p>
+            <details class="cls-reveal"><summary style="color:var(--mkt);background:var(--mkt-soft);font-size:13px">🔑 수식 보기</summary><code style="display:inline-block;margin-top:8px;background:#0e1524;color:#eaf0ff;padding:5px 11px;border-radius:7px;font-weight:700;font-family:ui-monospace,monospace">E2 =IF(D2&gt;D3,"▲ 예산 증액","유지·검토")</code></details>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--mkt);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">3</span>
+          <div style="flex:1">
+            <b>성과 기반 예산 자동 배분</b>
+            <p class="note" style="margin:3px 0 7px">계산된 클릭률에 <b>비례</b>해 총예산 <b>1,000,000원</b>을 자동으로 배분해요. <b>괄호 위치</b>에 주의하세요!</p>
+            <details class="cls-reveal"><summary style="color:var(--mkt);background:var(--mkt-soft);font-size:13px">🔑 수식 보기</summary><span style="display:block;margin-top:8px"><code style="display:inline-block;background:#0e1524;color:#eaf0ff;padding:5px 11px;border-radius:7px;font-weight:700;font-family:ui-monospace,monospace;margin-right:6px">F2 =1000000*(D2/(D2+D3))</code><code style="display:inline-block;background:#0e1524;color:#eaf0ff;padding:5px 11px;border-radius:7px;font-weight:700;font-family:ui-monospace,monospace">F3 =1000000*(D3/(D2+D3))</code></span></details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🔎</span> 여기서 끝이 아닙니다</h3>
+      <p>만약 클릭은 많았는데 <b>실제 구매는 없었다면?</b> 하나의 지표(클릭률)를 넘어 <b>전환율·구매 단가</b> 같은 여러 지표를 종합적으로 보는 것 — 그것이 감(Emotion)을 데이터(Data)로 바꾸는 의사결정의 핵심입니다.</p>
+      <div class="tnote"><div class="tn-h">🛠️ 확장 활동</div><div class="tn-b">
+        <p>네이버 데이터랩·구글 트렌드·공공데이터포털에서 <b>스스로 데이터를 찾아</b> 마케팅 보고서를 쓰게 하세요. (문제 정의 → 가설 → 데이터 수집 → 시각화 → 인사이트) 파이썬 없이 <b>엑셀·구글 스프레드시트</b>만으로 충분합니다.</p>
+      </div></div>
+    </div>
+
+    <div class="card" style="border:2px solid var(--mkt);background:linear-gradient(180deg,#fbf9ff,#f5efff)">
+      <h3><span class="em">🚀</span> 프로젝트 · 데이터 분석가가 되어 예산을 재배분하라</h3>
+      <div class="mkt-link" style="background:#efe7ff;font-size:16.5px;line-height:1.65">🎭 <b>미션</b> — “너는 우리 쇼핑몰의 <b>마케팅 팀장 겸 데이터 분석가</b>. 25개 광고 캠페인 데이터를 분석해, 다음 달 예산을 <b>어디에 늘리고 어디를 줄일지</b> 근거와 함께 제안하는 <b>분석 보고서</b>를 작성하라.”</div>
+
+      <div style="margin-top:14px;padding:16px 18px;border-radius:12px;background:#eef5ff;border:1px solid #cfe2ff;font-size:16.5px;line-height:1.75">
+        🔁 <b>광고 2개 → 25개, 원리는 똑같아요.</b> 앞에서는 광고 <b>2개(A안·B안)</b>의 클릭률만 비교했죠? 캠페인이 <b>25개</b>로 늘어나도 하는 일은 같습니다 — 클릭률과 효율을 견줘 <b>예산을 어디에 몰아줄지</b> 판단하는 것. 다만 수가 많아지면 <b>사람의 감</b>으로는 벅차서, 바로 그때 <b>데이터 분석</b>이 필요해집니다.
+      </div>
+
+      <div style="height:6.5em"></div>
+
+      <a href="https://docs.google.com/spreadsheets/d/1sBT0xfpDSaoOkq8_-QFqy5wjxsRomKgVOghaOXeLYOg/copy" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none;margin:12px 0 0;padding:16px 18px;border-radius:14px;background:linear-gradient(120deg,#0f9d58,#12b56a);color:#fff;box-shadow:var(--shadow)">
+        <span style="font-size:30px;line-height:1">📊</span>
+        <span style="flex:1">
+          <b style="font-size:16px;display:block">25개 캠페인 데이터 — 사본 만들기</b>
+          <span style="font-size:13px;opacity:.96;display:block;margin-top:3px">클릭하면 내 구글드라이브에 <b>25개 캠페인 시트 사본</b>이 생겨요. 이 데이터로 분석 보고서를 씁니다.</span>
+        </span>
+        <span style="font-weight:800;white-space:nowrap;background:rgba(255,255,255,.22);padding:9px 15px;border-radius:999px">사본 만들기 →</span>
+      </a>
+
+      <div class="prompt" style="margin-top:12px"><span class="plevel">🤖 AI에게 붙여넣을 분석 프롬프트</span><button class="pcopy">복사</button><span class="ptext">너는 마케팅팀장이고, 데이터 분석가야.
+첨부한 파일 내용을 분석해서 분석보고서를 작성해야해.</span></div>
+      <p class="note" style="margin-top:6px">💡 위 <b>복사</b>를 누르고 Gemini/ChatGPT에 붙여넣은 뒤, <b>사본 시트</b>를 함께 첨부하면 AI가 분석 보고서 초안을 써줘요. 그다음 학생이 <b>“이 판정이 정말 맞을까?”</b>를 따지며 검증·수정하는 게 진짜 실력입니다.</p>
+
+      <div class="grid2" style="margin-top:14px">
+        <div class="mathbox" style="text-align:left">STEP 1~2 · 스스로 탐구<small style="color:#dcd2f5">① 구글시트 <b>사본</b>을 만든다 → ② 클릭률 높은 순으로 <b>정렬</b>, 제품유형별로 <b>필터</b> → ③ 제품군별 <b>평균 클릭률</b>을 구한다 (AVERAGEIF)</small></div>
+        <div class="mathbox" style="background:#2a1a4d;color:#e9e0ff;text-align:left">STEP 3~4 · AI 비판 + 협업<small style="color:#c9bcf0">④ <b>AI 판정의 허점</b>을 찾는다 — “AI는 <b>클릭률</b>만 봤네? <b>클릭당 비용</b>(한 번 눌리는 데 든 광고비)은 왜 안 봤지?” → ⑤ Gemini에 시트를 붙여넣고 “<b>데이터 분석가로서 보고서 써줘</b>” → AI 답을 <b>검증·수정</b></small></div>
+      </div>
+
+      <div class="lab" style="background:linear-gradient(180deg,#fbf9ff,#f3ecff);margin-top:16px">
+        <span class="lab-tag" style="color:var(--mkt);background:var(--mkt-soft)">🧪 STEP 5 · 시각화 — 두 지표로 보는 예산 사분면</span>
+        <p style="margin-top:0">광고를 고를 때 <b>‘많이 눌렸나(클릭률)’</b> 하나만 보면 속기 쉬워요. <b>‘한 번 눌리는 데 돈이 얼마나 들었나(클릭당 비용)’</b>도 같이 봐야죠. 그래서 <b>가로 = 클릭률</b>(오른쪽일수록 많이 눌림), <b>세로 = 클릭당 비용</b>(위쪽일수록 저렴)으로 25개 광고를 흩뿌렸어요. 그러면 <b>오른쪽 위</b>가 ‘많이 눌리고 값도 싼’ <b>최고의 광고 = 증액 1순위</b>가 됩니다! 점에 마우스를 올리면 캠페인 정보가 떠요.</p>
+        <div style="text-align:center">
+          <canvas id="pjCv" width="640" height="440" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:640px;cursor:crosshair"></canvas>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
+          <button class="btn sm pj-btn" data-pj="quad">🎯 우리 분석가의 4구역 판정</button>
+          <button class="btn sm pj-btn" data-pj="ai">🤖 AI(클릭률만)의 판정</button>
+          <button class="btn sm pj-btn" data-pj="type">🏷️ 제품유형별 색</button>
+        </div>
+        <div id="pjDesc" class="mkt-link" style="margin-top:12px">🎯 <b>4구역 판정</b> — 가로는 <b>클릭률</b>(오른쪽=많이 눌림), 세로는 <b>클릭당 비용</b>(위=저렴). <b>오른쪽 위(초록)</b>는 많이 눌리고 값도 싸니 <b>예산 증액</b>, <b>왼쪽 아래(빨강)</b>는 안 눌리고 비싸니 <b>삭감</b>, 나머지는 <b>검토</b>! 점에 마우스를 올려 캠페인을 확인하세요.</div>
+
+      <div style="margin-top:16px">
+        <div style="text-align:center;font-weight:800;color:var(--mkt);margin-bottom:10px">📖 네 칸을 사분면 위치 그대로 보면</div>
+        <div style="text-align:center;font-size:12.5px;color:#16a34a;font-weight:700;margin-bottom:5px">▲ 위로 갈수록 · 클릭당 비용 쌈(효율 좋음)</div>
+        <div style="display:flex;gap:6px;align-items:stretch">
+          <div style="writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:11.5px;color:#7a8595;font-weight:700;flex:none">◀ 왼쪽 = 클릭률 낮음(잘 안 눌림)</div>
+          <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="background:#fff7e8;border:1px solid #f3dca6;border-radius:11px;padding:13px">
+              <b style="color:#d18b1a">↖ 왼쪽 위 · 싸지만 관심 못 끔 → 🤔 검토</b>
+              <p class="note" style="margin:5px 0 0">값은 싼데(비용 ↓) 사람들이 잘 안 눌러요(클릭률 ↓). <b>문구·이미지를 바꿔</b> 클릭을 끌어올려볼 광고.</p>
+            </div>
+            <div style="background:#e9f9ef;border:1px solid #b6e6c6;border-radius:11px;padding:13px">
+              <b style="color:#16a34a">↗ 오른쪽 위 · 효자 광고 → 💰 예산 증액</b>
+              <p class="note" style="margin:5px 0 0">많이 눌리고(클릭률 ↑) 한 번 눌리는 값도 싸요(비용 ↓). <b>가장 남는 장사!</b> 여기에 돈을 더 태웁니다.</p>
+            </div>
+            <div style="background:#fdecec;border:1px solid #f3c0c0;border-radius:11px;padding:13px">
+              <b style="color:#dc2626">↙ 왼쪽 아래 · 돈 먹는 하마 → ✂️ 예산 삭감</b>
+              <p class="note" style="margin:5px 0 0">안 눌리는데(클릭률 ↓) 값도 비싸요(비용 ↑). <b>가장 손해!</b> 예산을 줄이거나 멈춥니다.</p>
+            </div>
+            <div style="background:#fff7e8;border:1px solid #f3dca6;border-radius:11px;padding:13px">
+              <b style="color:#d18b1a">↘ 오른쪽 아래 · 인기 있지만 비쌈 → 🤔 검토</b>
+              <p class="note" style="margin:5px 0 0">사람들이 많이 누르긴 하는데(클릭률 ↑) 한 번 눌리는 데 돈이 많이 들어요(비용 ↑). <b>왜 비싼지</b> 따져볼 광고.</p>
+            </div>
+          </div>
+          <div style="writing-mode:vertical-rl;text-align:center;font-size:11.5px;color:#7a8595;font-weight:700;flex:none">오른쪽 = 클릭률 높음(많이 눌림) ▶</div>
+        </div>
+        <div style="text-align:center;font-size:12.5px;color:#dc2626;font-weight:700;margin-top:5px">▼ 아래로 갈수록 · 클릭당 비용 비쌈(효율 나쁨)</div>
+        <p class="note" style="margin-top:12px;font-size:14px">💡 <b>한 문장 요약</b> — 가로(클릭률)는 <b>오른쪽</b>이 좋고, 세로(클릭당 비용)는 <b>위</b>가 좋아요. 그래서 <b>오른쪽 위로 갈수록 좋은 광고</b>! AI는 가로(클릭률)만 봐서 세로로 <b>아래(비싼)</b>에 있는 광고를 놓쳐요 — 그걸 사람이 잡아내는 게 이 활동의 핵심이에요. 🤖 버튼과 🎯 버튼을 번갈아 눌러 <b>AI가 놓친 점</b>을 찾아보게 하세요!</p>
+      </div>
+      </div>
+
+      <div class="mkt-link" style="margin-top:14px;background:#efe7ff">🏁 <b>결과물</b> — 그래프 1장으로 근거를 댄 <b>“예산 재배분 제안서” 1장</b>. “저는 ○○ 캠페인에 예산을 늘리겠습니다. 클릭률이 높으면서도 클릭당 비용이 싸기 때문입니다.” — 이것이 <b>데이터로 설득하는 문과형 마케터</b>입니다.</div>
+      <p class="note" style="margin-top:10px">🔗 <b>선생님 준비물</b>: 25개 캠페인 구글시트를 <b>“링크가 있는 모든 사용자 · 뷰어”</b>로 공유 → 학생은 <b>사본 만들기</b>로 각자 분석.</p>
+      <p class="note" style="margin-top:8px">📈 <b>심화(선택)</b>: 답안 시트엔 지표 세 개가 더 있어요.</p>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px;color:#111827">
+        <thead>
+          <tr style="background:#f0ecfa">
+            <th style="border:1px solid #dcd6ea;padding:8px 10px;text-align:left;color:#111827">지표</th>
+            <th style="border:1px solid #dcd6ea;padding:8px 10px;text-align:left;color:#111827">뜻</th>
+            <th style="border:1px solid #dcd6ea;padding:8px 10px;text-align:left;color:#111827">좋은 방향</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827"><b>CVR</b> (전환율)</td>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827">클릭한 사람 중 몇 %가 실제로 샀나</td>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827">높을수록 좋음 ▲</td>
+          </tr>
+          <tr style="background:#faf9fd">
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827"><b>ROAS</b> (광고수익률)</td>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827">광고비 1원으로 매출 얼마 벌었나 (200%면 두 배)</td>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827">높을수록 좋음 ▲</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827"><b>CPA</b> (구매 1건당 비용)</td>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827">손님 한 명 사게 하는 데 든 광고비</td>
+            <td style="border:1px solid #e6e1f0;padding:8px 10px;color:#111827">낮을수록 좋음 ▼</td>
+          </tr>
+        </tbody>
+      </table>
+      <details class="cls-reveal" style="margin-top:8px"><summary style="color:var(--mkt);background:var(--mkt-soft);font-size:13px">🔤 영어 풀이름(약자) 보기</summary>
+        <div style="margin-top:8px;font-size:13.5px;color:#111827;line-height:1.9">
+          <b>CVR</b> = <b>C</b>onversion <b>R</b>ate (전환율)<br>
+          <b>ROAS</b> = <b>R</b>eturn <b>O</b>n <b>A</b>d <b>S</b>pend (광고비 대비 수익)<br>
+          <b>CPA</b> = <b>C</b>ost <b>P</b>er <b>A</b>cquisition (구매(획득) 1건당 비용)<br>
+          <span class="note">참고 · 앞에서 배운 <b>CTR</b> = <b>C</b>lick-<b>T</b>hrough <b>R</b>ate (클릭률)</span>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- ============ 4-2차시 : 선형회귀 예측 ============ -->
+<section class="lesson" id="l42" data-tab="mkt">
+  <div class="wrap">
+    <div class="lesson-head">
+      <div class="badge" style="background:linear-gradient(135deg,#ec5f8a,#ff86ab)">4-2<br>차시</div>
+      <div>
+        <h2>데이터 속 마법의 선 — 미래 예측</h2>
+        <div class="tagline">📈 선형회귀 · 일차함수 y=ax+b &nbsp;|&nbsp; “광고비를 이만큼 쓰면, 얼마나 벌까?”</div>
+      </div>
+    </div>
+    <div class="goal" style="border-color:#ec5f8a">
+      <b>학습목표</b>
+      흩어진 데이터를 가장 잘 설명하는 <b>추세선(일차함수)</b>을 찾는 <b>선형회귀</b>를 이해하고, 그 식으로 미래 값을 예측·해석한다.
+    </div>
+    <div class="hook"><p class="q">🔮 광고비를 이만큼 쓰면, 매출은 얼마나 오를까? 데이터에 <span style="color:#ec5f8a">‘마법의 선’</span>을 긋습니다.</p>
+      <div class="xbadges"><span class="xbadge">🎓 일차함수 y=ax+b</span><span class="xbadge">🎓 상관관계·추세선</span><span class="xbadge">🎓 함수의 대입</span></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🌫️</span> 혼돈을 가로지르는 단 하나의 직선</h3>
+      <p>광고비(x)와 매출(y) 데이터를 찍으면 점들이 비뚤빼뚤 흩어져 있습니다(산점도). 이 점들과의 <b>평균 거리(오차)가 가장 작아지는 단 하나의 직선</b>을 찾는 것이 바로 <b>선형회귀</b> — AI 예측의 첫걸음입니다.</p>
+      <div class="mathbox">
+        <div style="display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;align-items:center;min-width:60px">
+            <span style="font-size:26px;font-weight:800;color:#ff9ebd">y</span>
+            <span style="font-size:13px;opacity:.85;margin-top:6px;line-height:1.3">매출<br>(결과)</span>
+          </div>
+          <span style="font-size:26px;font-weight:800">=</span>
+          <div style="display:flex;flex-direction:column;align-items:center;min-width:76px">
+            <span style="font-size:26px;font-weight:800;color:#ff9ebd">a</span>
+            <span style="font-size:13px;opacity:.85;margin-top:6px;line-height:1.3">광고 효율<br>(기울기)</span>
+          </div>
+          <span style="font-size:22px;font-weight:800;padding-top:2px">·</span>
+          <div style="display:flex;flex-direction:column;align-items:center;min-width:60px">
+            <span style="font-size:26px;font-weight:800;color:#ff9ebd">x</span>
+            <span style="font-size:13px;opacity:.85;margin-top:6px;line-height:1.3">광고비<br>(원인)</span>
+          </div>
+          <span style="font-size:26px;font-weight:800">+</span>
+          <div style="display:flex;flex-direction:column;align-items:center;min-width:76px">
+            <span style="font-size:26px;font-weight:800;color:#ff9ebd">b</span>
+            <span style="font-size:13px;opacity:.85;margin-top:6px;line-height:1.3">기본 매출<br>(y절편)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAB : 최적의 선 찾기 게임 -->
+    <div class="lab" style="background:linear-gradient(180deg,#fffafc,#fff0f5)">
+      <span class="lab-tag" style="color:#ec5f8a;background:#ffe6ee">🧪 체험 · 혼돈을 가로지르는 ‘단 하나의 직선’을 직접 찾아라</span>
+      <p style="margin-top:0">광고비(x)와 매출(y) 8개 점이 흩어져 있어요 (그중 하나는 <b>뜬금없이 튀는 이상치</b>!). <b>기울기 a</b>와 <b>y절편 b</b>를 움직여 <b>빨간 오차선(점과 선 사이 거리)</b>을 가장 작게 만들어 보세요. 오차를 <b>최소</b>로 줄이는 선 — 그게 바로 <b>AI가 찾는 최적의 선(선형회귀)</b>입니다! (이상치 탓에 오차를 0으로 만들 순 없어요 — 그게 현실 데이터랍니다.)</p>
+      <div style="text-align:center">
+        <canvas id="regCv" width="560" height="380" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:560px"></canvas>
+      </div>
+      <div class="grid2" style="margin-top:14px;align-items:start">
+        <div>
+          <label class="note">기울기 a = <b id="regAv" style="color:#ec5f8a;font-size:16px">1.00</b> <span class="note">(선의 기울어짐)</span></label>
+          <input type="range" id="regA" min="0" max="3" step="0.01" value="1" style="accent-color:#ec5f8a;width:100%">
+          <label class="note" style="margin-top:10px;display:block">y절편 b = <b id="regBv" style="color:#ec5f8a;font-size:16px">10.0</b> <span class="note">(선의 높낮이)</span></label>
+          <input type="range" id="regB" min="0" max="40" step="0.01" value="10" style="accent-color:#ec5f8a;width:100%">
+          <div style="text-align:center;margin-top:14px">
+            <button class="btn sm" id="regAI" style="background:#111827;color:#fff;border:none">🤖 AI가 찾은 최적선 보기</button>
+          </div>
+        </div>
+        <div>
+          <div class="kpi card" style="margin:0;padding:14px">
+            <div class="l">내 선의 식</div>
+            <div style="font-family:ui-monospace,monospace;font-weight:800;font-size:15px" id="regEq">y = 1.00x + 10.0</div>
+            <div style="margin-top:8px">오차 총합 <b id="regErr" style="color:#ec5f8a;font-size:19px">—</b> <span class="note">작을수록 좋아요!</span></div>
+          </div>
+          <div style="height:12px;border-radius:99px;background:#f0e3ea;overflow:hidden;margin-top:10px"><div id="regFit" style="height:100%;width:10%;background:linear-gradient(90deg,#ffb0cf,#ec5f8a);transition:width .12s"></div></div>
+          <div id="regMsg" style="text-align:center;font-weight:800;margin-top:8px;min-height:22px;color:#ec5f8a"></div>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px;align-items:center">
+        <div class="kpi card" style="margin:0;padding:14px">
+          <div class="l">🔮 이 선으로 미래 예측 · 광고비 x = <b id="regXv" style="color:#ec5f8a">200</b>만원</div>
+          <input type="range" id="regX" min="0" max="220" value="200" style="accent-color:#ec5f8a;width:100%;margin-top:8px">
+          <div style="font-family:ui-monospace,monospace;font-weight:700;font-size:14px;margin-top:8px" id="regCalc">—</div>
+        </div>
+        <div class="kpi card" style="margin:0;padding:16px;background:linear-gradient(135deg,#fff0f5,#ffe0ec)">
+          <div class="l">예상 매출액</div>
+          <div class="n" id="regY" style="color:#ec5f8a">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="em">📐</span> 기울기(a)≈1.94의 의미</h3>
+        <p>광고비를 <b>1만 원 더 쓸 때마다 매출이 약 1.94만 원씩 오른다</b>는 뜻. 기울기는 곧 <b>‘투자 대비 효율’</b>을 나타냅니다.</p>
+        <p class="note">예) 광고비 200만원 → y = 1.94×200 + 4.57 = <b>392.57만원</b></p>
+      </div>
+      <div class="card">
+        <h3><span class="em">🎯</span> R² ≈ 0.83 (결정계수)</h3>
+        <p>모델이 데이터를 얼마나 잘 설명하는지의 점수. <b>1에 가까울수록 예측이 정확</b>합니다. 0.83도 꽤 높은 편이지만, <b>1이 아닌 이유</b>가 있어요.</p>
+        <p class="note">왜 모든 점이 직선 위에 있진 않을까? → 경쟁사·날씨·SNS 입소문 등 <b>수많은 변수(noise)</b> 때문. 특히 <b>뜬금없이 튀는 이상치</b> 하나만 있어도 R²은 확 떨어져요. 예측은 정답이 아니라 <b>가장 가능성 높은 나침반</b>입니다.</p>
+      </div>
+    </div>
+
+    <div class="lab" style="background:linear-gradient(180deg,#fbfcff,#f2f6ff)">
+      <span class="lab-tag">🧪 체험 · 상관계수 r 직접 구하기</span>
+      <p style="margin-top:0"><b>상관계수 r</b>는 “두 가지가 <b>얼마나 함께 움직이는지</b>”를 <b>숫자 하나(−1~+1)</b>로 알려줘요. 예를 들어 <b>광고비를 늘리면 매출도 늘까?</b>, <b>공부 시간이 늘면 성적도 오를까?</b> 같은 질문의 답이죠.</p>
+      <p style="margin-top:8px"><b>❓ 왜 알아야 할까요?</b> 관계가 <b>강하면(＝ r이 ±1에 가까우면)</b> 하나로 다른 하나를 <b>예측</b>할 수 있어요 (바로 앞에서 배운 회귀!). 관계가 <b>약하면(＝ r이 0 근처면)</b> 아무리 예측해도 소용없고요. 마케팅에선 “이 광고를 많이 본 사람이 <b>진짜</b> 더 많이 사나?”를 확인해 <b>관계 없는 곳에 돈 쓰는 낭비</b>를 막아줍니다.</p>
+      <div style="margin-top:10px;background:#fff8e6;border:1px solid #f3dca6;border-radius:12px;padding:12px 15px;font-size:14px">
+        📏 <b>r 읽는 법 — 부호는 ‘방향’, 크기는 ‘세기’</b><br>
+        <b>|r|(절댓값)</b>이 <b>1에 가까울수록</b> 관계가 강해 예측이 잘 돼요. <b>+1</b>이든 <b>−1</b>이든 “강한 관계”라는 점은 똑같아요(둘 다 좋은 예측 재료!). <b>0에 가까우면</b> 관계가 거의 없어 예측엔 별로고요.<br>
+        ⚠️ 단, <b>“+1이 무조건 좋다”는 아니에요.</b> 상황에 따라 <b>−1이 정답</b>일 때도 있어요 — 예) <b>가격이 오르면 판매량은 내려간다</b>(자연스러운 −관계), <b>만족도가 높을수록 이탈률은 낮다</b>. 즉 ‘좋다’는 건 <b>내가 기대한 방향으로 관계가 강한가</b>예요.
+      </div>
+      <p style="margin-top:10px" class="note">👇 아래 산점도를 <b>클릭</b>해 점을 찍어 보세요. 두 값이 함께 커지면 <b>양(+)</b>, 반대로 움직이면 <b>음(−)</b>. r이 실시간으로 계산됩니다.</p>
+      <div style="font-weight:800;color:var(--eye);margin-top:10px">예시 ① 양의 상관 — 광고비(x) vs 매출(y)</div>
+      <p class="note" style="margin-top:4px">🛒 <b>광고비를 늘리면 매출도 오르죠?</b> 함께 커지는 관계를 찍어 보세요. r이 <b>＋</b> 쪽으로 갑니다.</p>
+      <div class="grid2" style="align-items:start;margin-top:6px">
+        <div style="text-align:center">
+          <canvas id="corrCv" width="440" height="380" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:440px;cursor:crosshair"></canvas>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+            <button class="btn ghost sm" id="corrP1">강한 양(+)</button>
+            <button class="btn ghost sm" id="corrP0">약한 상관</button>
+            <button class="btn ghost sm" id="corrPn">음(−)의 상관</button>
+            <button class="btn ghost sm" id="corrClr">↺ 지우기</button>
+          </div>
+        </div>
+        <div>
+          <div class="kpi card" style="margin:0;padding:16px"><div class="l">상관계수 r</div><div class="n" id="corrR" style="color:var(--eye)">—</div></div>
+          <div class="rmeter" style="margin-top:16px"><div class="ptr" id="corrPtr" style="left:50%"></div></div>
+          <div class="rmeter-lab"><span>−1 강한 음</span><span>0 무관</span><span>+1 강한 양</span></div>
+          <div id="corrDesc" class="note" style="margin-top:10px;font-size:14px">점을 2개 이상 찍으면 상관계수가 계산돼요.</div>
+          <div class="mathbox" style="font-size:13.5px;margin-top:12px">r = Σ(x−x̄)(y−ȳ) / √<span class="rad">Σ(x−x̄)²·Σ(y−ȳ)²</span><small>−1에 가까울수록 강한 음의 직선관계, +1에 가까울수록 강한 양의 직선관계. 회귀의 R²은 사실 r²이에요.</small></div>
+        </div>
+      </div>
+
+      <div style="font-weight:800;color:#d6336c;margin-top:24px">예시 ② 음의 상관 — 가격(x) vs 판매량(y)</div>
+      <p class="note" style="margin-top:4px">🏷️ <b>가격이 오르면 판매량은 줄어들죠?</b> 이렇게 <b>반대로</b> 움직이는 관계를 찍어 보세요. r이 <b>−</b> 쪽으로 갑니다.</p>
+      <div class="grid2" style="align-items:start;margin-top:6px">
+        <div style="text-align:center">
+          <canvas id="corrCv2" width="440" height="380" style="border-radius:12px;background:#fff;box-shadow:var(--shadow);width:100%;max-width:440px;cursor:crosshair"></canvas>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+            <button class="btn ghost sm" id="corrP1_2">강한 음(−) 예시</button>
+            <button class="btn ghost sm" id="corrP0_2">약한 상관</button>
+            <button class="btn ghost sm" id="corrClr2">↺ 지우기</button>
+          </div>
+        </div>
+        <div>
+          <div class="kpi card" style="margin:0;padding:16px"><div class="l">상관계수 r</div><div class="n" id="corrR2" style="color:#d6336c">—</div></div>
+          <div class="rmeter" style="margin-top:16px"><div class="ptr" id="corrPtr2" style="left:50%"></div></div>
+          <div class="rmeter-lab"><span>−1 강한 음</span><span>0 무관</span><span>+1 강한 양</span></div>
+          <div id="corrDesc2" class="note" style="margin-top:10px;font-size:14px">가격이 높을수록 판매량이 낮은 점들을 찍어 보세요.</div>
+          <div class="mkt-link" style="margin-top:12px">💡 다른 음의 상관 예시: <b>기온↑ → 핫초코 판매량↓</b>, <b>제품 가격↑ → 구매 전환율↓</b>. 서로 반대로 움직이면 전부 음(−)이에요!</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;background:#eef3ff;border:1px solid #cfe0ff;border-radius:12px;padding:14px 16px">
+        <b style="color:var(--eye)">🧮 r은 어떻게 구할까? — 딱 3단계 (외울 필요 없어요!)</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px">
+          <div style="background:#fff;border-radius:10px;padding:11px"><b>① 평균에서 얼마나 벗어났나</b><p class="note" style="margin:4px 0 0">각 점이 x·y 평균보다 위인지 아래인지, 얼마나 떨어졌는지 잰다. <b>(x−x̄)</b>, <b>(y−ȳ)</b></p></div>
+          <div style="background:#fff;border-radius:10px;padding:11px"><b>② 방향이 같나 다르나 → 곱하기</b><p class="note" style="margin:4px 0 0">두 벗어남을 곱한다. 둘 다 크거나 둘 다 작으면 <b>＋</b>, 반대면 <b>－</b>. 모든 점을 더한다.</p></div>
+          <div style="background:#fff;border-radius:10px;padding:11px"><b>③ −1~+1로 맞추기</b><p class="note" style="margin:4px 0 0">크기로 나눠 항상 <b>−1과 +1 사이</b> 숫자로. +1=완벽히 같은 방향, 0=관계 없음, −1=완벽히 반대.</p></div>
+        </div>
+        <p class="note" style="margin-top:10px">👉 한마디로: <b>“평균보다 큰 쪽끼리·작은 쪽끼리 잘 맞아떨어지면 +1에 가까워진다.”</b> 어려운 공식은 컴퓨터(엑셀 <code style="background:#dde8ff;padding:1px 5px;border-radius:4px">=CORREL(범위1, 범위2)</code>)가 대신 계산해줘요.</p>
+      </div>
+      <div style="margin-top:12px;background:#fff7e8;border:1px solid #f3dca6;border-radius:12px;padding:13px 15px">
+        ⚠️ <b>상관 ≠ 인과!</b> 관계가 있다고 <b>원인</b>인 건 아니에요. 예) 아이스크림이 많이 팔린 날 물놀이 사고도 많다 — 서로 원인이 아니라 <b>‘여름’</b>이라는 진짜 원인 때문이죠. r이 높아도 “정말 원인일까?”를 꼭 한 번 더 의심해야 해요.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🧪</span> 실습으로 확장하기</h3>
+      <p>이론을 엑셀·구글시트로 옮겨 <b>‘우리 회사만의 예측 모델’</b>을 직접 만들어 봅니다. 아래 3단계만 따라 하면 됩니다.</p>
+      <div class="tnote" style="border-color:#ec5f8a"><div class="tn-h" style="background:#ffe6ee;color:#c23a63">🛠️ 3번의 클릭으로 AI 모델 만들기</div><div class="tn-b">
+        <p>분산형 차트 → ① 점 <b>우클릭</b> → ② <b>추세선 추가</b> → ③ <b>‘수식을 차트에 표시’</b>와 <b>‘R² 표시’</b> 체크. 이 세 번의 클릭이 곧 AI 모델(선형회귀) 학습입니다. 실습 데이터(광고비·매출 8일치)는 아래 <b>사본 시트</b>에 들어 있어요.</p>
+      </div></div>
+      <a href="https://docs.google.com/spreadsheets/d/1RdqD8oxoGm2hqMzO-y4ZAJQb1HOUUC2j9wQbOvOBw1w/copy" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none;margin:14px 0 0;padding:16px 18px;border-radius:14px;background:linear-gradient(120deg,#0f9d58,#12b56a);color:#fff;box-shadow:var(--shadow)">
+        <span style="font-size:30px;line-height:1">📈</span>
+        <span style="flex:1">
+          <b style="font-size:16px;display:block">선형회귀 실습 데이터 — 사본 만들기</b>
+          <span style="font-size:13px;opacity:.96;display:block;margin-top:3px">광고비·매출 8일치 데이터가 담겨 있어요. 사본을 열어 <b>분산형 차트 → 추세선</b>으로 나만의 예측 모델(y=ax+b, R²)을 만들어 보세요.</span>
+        </span>
+        <span style="font-weight:800;white-space:nowrap;background:rgba(255,255,255,.22);padding:9px 15px;border-radius:999px">사본 만들기 →</span>
+      </a>
+      <a href="https://docs.google.com/document/d/1eiqqYGuI_DbWBsqST5uewS1l2TiUmCVBNt8l4-J_vNI/copy" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none;margin:10px 0 0;padding:16px 18px;border-radius:14px;background:linear-gradient(120deg,#3b6ef5,#5b8bff);color:#fff;box-shadow:var(--shadow)">
+        <span style="font-size:30px;line-height:1">📝</span>
+        <span style="flex:1">
+          <b style="font-size:16px;display:block">예측 마케팅 보고서 — 사본 만들기</b>
+          <span style="font-size:13px;opacity:.96;display:block;margin-top:3px">미션 1~3(데이터·추세선·미래 예측·오차 분석)이 담긴 <b>학생 보고서 양식</b>이에요. 사본을 열어 빈칸을 채우며 보고서를 완성하세요.</span>
+        </span>
+        <span style="font-weight:800;white-space:nowrap;background:rgba(255,255,255,.22);padding:9px 15px;border-radius:999px">사본 만들기 →</span>
+      </a>
+    </div>
+
+    <div class="takeaway" style="background:linear-gradient(120deg,#7a2444,#c23a63)">
+      <h4>여러분은 방금 AI의 심장을 만졌습니다</h4>
+      <div class="row3">
+        <div><b style="color:#ffb3cd">① y=ax+b</b><br>입력으로 결과를 예측하는 가장 근본 원리.</div>
+        <div><b style="color:#ffb3cd">② 추세선 = AI 모델</b><br>오차를 최소화하는 최적의 직선.</div>
+        <div><b style="color:#ffb3cd">③ 중학 수학이 세상을 바꾼다</b><br>넷플릭스 추천부터 주가 예측까지.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 4-3차시 : 마케팅 종합 ============ -->
+<section class="lesson" id="l43" data-tab="mkt">
+  <div class="wrap">
+    <div class="lesson-head">
+      <div class="badge" style="background:linear-gradient(135deg,#5b6ee0,#8b5cf6)">4-3<br>차시</div>
+      <div>
+        <h2>나만의 기획서 그리고 오늘의 여정 총정리</h2>
+        <div class="tagline">🗺️ 수학 = AI의 언어 &nbsp;|&nbsp; “내가 배운 수학이, 사실은 AI였다”</div>
+      </div>
+    </div>
+    <div class="goal" style="border-color:#5b6ee0">
+      <b>학습목표</b>
+      1~4차시에서 배운 수학(행렬·미분·거리·확률·회귀)이 각각 AI의 어떤 능력이 되는지 한눈에 정리하고, 그 도구들을 모아 <b>나만의 데이터 기반 마케팅 기획서</b>를 완성한다.
+    </div>
+    <div class="hook"><p class="q">🗺️ 행렬·미분·거리·확률·회귀 — <span style="color:#5b6ee0">오늘 배운 수학이 전부 AI 속에 살아</span> 있어요. 이제 그 지도를 펼쳐 봅니다.</p>
+      <div class="xbadges"><span class="xbadge">🎓 총정리</span><span class="xbadge">🎓 융합 프로젝트</span></div>
+    </div>
+
+    <div class="card" style="border:2px solid #5b6ee0;background:linear-gradient(180deg,#fbfcff,#eef1ff)">
+      <h3><span class="em">🚀</span> 최종 미션 · 나만의 ‘데이터로 설득하는’ 마케팅 기획서</h3>
+      <div class="mkt-link" style="background:#e6eaff">🎯 <b>미션</b> — 오늘 배운 <b>네 가지 무기</b>를 모두 써서, 내가 고른 제품 하나를 <b>데이터로 설득하는 1페이지 마케팅 제안서</b>로 만든다.</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#8b93b8;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">0</span><div style="flex:1"><b>제품 정하기</b><p class="note" style="margin:2px 0 0">학교 앞 분식집, 무선이어폰, 아이돌 굿즈… 내가 팔고 싶은 것 하나를 고르세요.</p></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#5b6ee0;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">1</span><div style="flex:1"><b>광고 문구 정하기 <span style="font-size:12px;background:#efe7ff;color:#8b5cf6;padding:2px 8px;border-radius:99px">🎲 확률·A/B</span></b><p class="note" style="margin:2px 0 0">광고 문구 A·B 두 개를 만들고, 어느 쪽 <b>클릭률</b>이 높을지 A/B 테스트로 정한다.</p></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#5b6ee0;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">2</span><div style="flex:1"><b>미래 매출 예측 <span style="font-size:12px;background:#ffe6ee;color:#ec5f8a;padding:2px 8px;border-radius:99px">📈 회귀</span></b><p class="note" style="margin:2px 0 0">광고비를 늘리면 매출이 얼마나 오를까? <b>y=ax+b</b>로 예측한다.</p></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#5b6ee0;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">3</span><div style="flex:1"><b>비슷한 고객에게 추천·세분화 <span style="font-size:12px;background:#d3f5ee;color:#12a594;padding:2px 8px;border-radius:99px">📏 거리</span></b><p class="note" style="margin:2px 0 0">우리 고객과 <b>가까운(비슷한)</b> 사람에게 추천하고, 고객을 그룹으로 나눈다.</p></div></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#5b6ee0;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center">4</span><div style="flex:1"><b>예산 배분 결정 <span style="font-size:12px;background:#ede7ff;color:#7c3aed;padding:2px 8px;border-radius:99px">🎯 종합</span></b><p class="note" style="margin:2px 0 0">여러 광고 중 <b>클릭률 높고 효율 좋은</b> 쪽에 예산을 몰아준다(사분면!).</p></div></div>
+      </div>
+      <div class="mkt-link" style="margin-top:14px;background:#e6eaff">🏁 <b>제안서에 꼭 담을 3가지</b> — ① <b>숫자 근거</b>(클릭률·예상 매출 등) ② <b>그래프 1개</b> ③ <b>한 줄 결론</b>: “저는 ○○에 예산을 쓰겠습니다. 왜냐하면 데이터가 ~라고 말하기 때문입니다.” 이게 바로 <b>데이터로 설득하는 문과형 마케터</b>예요!</div>
+
+      <div class="prompt" style="margin-top:14px"><span class="plevel">🤖 빠르게 끝내는 AI 프롬프트 (복사 → Gemini/ChatGPT에 붙여넣기)</span><button class="pcopy">복사</button><span class="ptext">너는 데이터로 설득하는 마케팅 전문가야. 내가 정한 제품으로 '1페이지 마케팅 제안서'를 아래 4단계로 만들어줘. 어려운 용어는 쉽게 풀고, 표와 예시 숫자를 직접 만들어서 보여줘.
+
+<span style="color:#ff7b7b;font-weight:700">제품: [여기에 내 제품을 적기 — 예: 학교 앞 분식집 떡볶이]</span>
+
+1) A/B 테스트(확률): 광고 문구 A안·B안을 만들고, 각각 예상 클릭률(가상 숫자)로 어느 쪽이 나은지 표로 비교해줘.
+2) 매출 예측(회귀): 광고비(x)와 매출(y) 가상 데이터 8개를 만들고, 추세선 식 y=ax+b와 '광고비 200만원일 때 예상 매출'을 계산해줘.
+3) 고객 추천·세분화(거리): 이 제품을 살 만한 고객을 2~3그룹으로 나누고, 그룹마다 다른 광고 메시지를 제안해줘.
+4) 예산 배분(종합): 위를 종합해 다음 달 광고 예산 100만원을 어디에 얼마 쓸지 표로 정리해줘.
+
+마지막에 한 줄 결론을 만들어줘: "저는 ___에 예산을 쓰겠습니다. 왜냐하면 데이터가 ___라고 말하기 때문입니다." 그리고 제안서에 넣을 그래프 1개를 추천해줘.</span></div>
+      <p class="note" style="margin-top:6px">💡 복사해서 붙여넣고 <b>[제품]만 바꾸면</b> 초안이 뚝딱 나와요. 그다음 <b>숫자가 말이 되는지 직접 검증·수정</b>하는 게 진짜 실력! (AI가 만든 가상 데이터를 비판적으로 보기)</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🎬</span> 보너스 · 클릭이냐, 만족이냐? <span class="note" style="font-weight:600">(가중치 종합점수)</span></h3>
+      <p>썸네일 A/B 테스트 결과예요. <b>B안</b>이 클릭은 더 많이 받았지만(53.3%), <b>A안</b>은 <b>시청 만족도</b>가 훨씬 높았죠. 무엇을 더 중시하느냐에 따라 <b>정답이 바뀝니다.</b> 슬라이더를 움직여 승자가 뒤집히는 걸 보세요!</p>
+      <table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;color:#111827">
+        <thead><tr style="background:#e6eaff"><th style="border:1px solid #d3d9f0;padding:7px 9px;text-align:left">구분</th><th style="border:1px solid #d3d9f0;padding:7px 9px">클릭률</th><th style="border:1px solid #d3d9f0;padding:7px 9px">만족도</th><th style="border:1px solid #d3d9f0;padding:7px 9px;text-align:left">특징</th></tr></thead>
+        <tbody>
+          <tr><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827"><b>A안</b> (감성)</td><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827;text-align:center">46.7%</td><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827;text-align:center">★4.5 (90%)</td><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827">장기 브랜드 충성도</td></tr>
+          <tr style="background:#faf9ff"><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827"><b>B안</b> (자극)</td><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827;text-align:center">53.3%</td><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827;text-align:center">★2.25 (45%)</td><td style="border:1px solid #e2e6f5;padding:7px 9px;color:#111827">단기 클릭·수익</td></tr>
+        </tbody>
+      </table>
+      <div style="margin:10px 0 16px">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px">
+          <span style="color:#ec5f8a">단기 클릭 중시 <span id="wClk">60</span>%</span>
+          <span style="color:#5b6ee0"><span id="wSat">40</span>% 장기 만족 중시</span>
+        </div>
+        <input type="range" id="wSlider" min="0" max="100" value="60" style="accent-color:#8b5cf6;width:100%">
+      </div>
+      <div class="mathbox" style="font-size:14px">종합점수 = (클릭률 × 클릭 가중치) + (만족도 × 만족 가중치)</div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="kpi card" id="cardA" style="margin:0"><div class="l">A안 (감성) 종합점수</div><div class="n" id="scoreA" style="color:#5b6ee0">0.55</div></div>
+        <div class="kpi card" id="cardB" style="margin:0"><div class="l">B안 (자극) 종합점수</div><div class="n" id="scoreB" style="color:#ec5f8a">0.50</div></div>
+      </div>
+      <div id="wVerdict" style="text-align:center;margin-top:12px;font-weight:800;font-size:15px"></div>
+      <p class="note" style="margin-top:10px">💡 <b>가중평균</b>이에요 — 무엇에 더 무게(가중치)를 두느냐가 결론을 바꾸죠. <b>세분화 팁</b>: 그룹을 쪼개 보면(예: 30대 남성은 B안이 클릭·만족 모두 높음) <b>그룹마다 다른 정답</b>이 나와요. 그게 바로 <b>개인화(추천)</b>!</p>
+    </div>
+
+    <div class="card" style="background:linear-gradient(120deg,#f3f0ff,#e9e4ff);border:none">
+      <h3><span class="em">💬</span> 마지막으로 — 문과형 마케터에게</h3>
+      <p style="font-size:16px;line-height:1.8"><b>수학은 문과의 적이 아니에요.</b> 여러분의 ‘느낌’과 ‘이야기’를 <b>증거</b>로 바꿔, 남을 설득하는 가장 강력한 무기죠. AI도 결국 오늘 배운 수학 덩어리일 뿐 — <b>무엇을 물을지, 그 답을 믿을지 판단하는 건 사람의 몫</b>이에요.</p>
+      <p style="font-size:17px;font-weight:800;text-align:center;color:#5b3f9e;margin-top:14px">“데이터는 감성의 적이 아니라, 최고의 파트너입니다.”</p>
+    </div>
+
+    <div class="takeaway" style="background:linear-gradient(120deg,#2b2f6b,#5b3f9e)">
+      <h4>강좌를 마치며 — 세 가지만 가져가세요</h4>
+      <div class="row3">
+        <div><b style="color:#c3b3ff">① 수학 = AI의 언어</b><br>행렬·미분·거리·확률·회귀가 전부 AI 속에 살아 있다.</div>
+        <div><b style="color:#c3b3ff">② 감 → 증거</b><br>느낌을 데이터로 증명해 설득하는 사람이 된다.</div>
+        <div><b style="color:#c3b3ff">③ AI를 부리는 사람</b><br>AI는 계산기, 질문하고 판단하는 건 나의 몫.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🗺️</span> 내가 배운 수학이 곧 AI였다 <span class="note" style="font-weight:600">— 카드를 눌러 보세요</span></h3>
+      <p>1~4차시의 수학이 각각 AI의 어떤 <b>초능력</b>이 됐을까요? 아래 다섯 개를 누르면 <b>수학 → AI → 우리 삶</b>으로 이어지는 이야기가 펼쳐져요.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0">
+        <button class="btn sm map-btn" data-map="mat">👁️ 행렬·텐서</button>
+        <button class="btn sm map-btn" data-map="dif">🧠 미분·학습</button>
+        <button class="btn sm map-btn" data-map="dis">📏 거리</button>
+        <button class="btn sm map-btn" data-map="prob">🎲 확률</button>
+        <button class="btn sm map-btn" data-map="reg">📈 회귀·상관</button>
+      </div>
+      <div id="mapDetail" style="border-radius:14px;overflow:hidden;box-shadow:var(--shadow)"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="lesson" id="epilogue" style="border-bottom:none" data-tab="epilogue">
+  <div class="wrap">
+    <span class="kick" style="background:#e0f5f1;color:var(--judge)">🧭 에필로그</span>
+    <div class="lesson-head" style="margin-top:6px">
+      <div class="badge" style="background:linear-gradient(135deg,#26346b,#3b6ef5)">🧭</div>
+      <div>
+        <h2>AI 시대, 대체할 수 없는 ‘나만의 능력’</h2>
+        <div class="tagline">이 수업이 정말 남기고 싶은 이야기</div>
+      </div>
+    </div>
+    <div class="hook"><p class="q">🤖 AI도, 다른 누구도 대체할 수 없는 <span style="color:var(--eye)">나만의 능력</span>은 무엇일까요?</p></div>
+
+    <div class="card">
+      <h3><span class="em">❓</span> 의심하고 질문하는 ‘주체성’</h3>
+      <p>AI는 답을 순식간에 내놓습니다. 하지만 <b>“이 답이 정말 맞을까?”라고 의심하고 질문하는 주체성</b>은 인간의 몫이에요. 성급하게 결론 내리지 않는 힘, 여러 가능성을 열어 두는 <b>사고의 개방성</b> — 이것이 AI 시대에 가장 귀한 능력입니다.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="em">🧮</span> 그 힘을 길러주는 것이 ‘수학’</h3>
+      <p>흔히 수학은 답이 딱 떨어지는 과목이라 생각하지만, 수학은 <b>정답을 빨리 찾는 과목이 아닙니다.</b> 답을 찾아가는 <b>과정</b>에서 “<b>더 좋은 방법은 없을까?</b>”를 끊임없이 묻는 <b>합리적이고 열린 사고</b>를 기르는 훈련이에요.</p>
+      <div class="lab" style="margin:16px 0 0">
+        <span class="lab-tag">✍️ 열린 사고 챌린지</span>
+        <p style="margin-top:0"><b>75 × 12</b>를 계산하는 방법을 <b>12가지</b> 찾아보세요! 정답(900)은 하나지만, 거기에 이르는 길은 무수히 많습니다.</p>
+        <div class="grid2">
+          <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:14px;line-height:1.9">이렇게 시작해 볼까?<small style="color:#4a5568">① 75×10 + 75×2 = 750+150<br>② 75×4×3 = 300×3<br>③ (70+5)×12 = 840+60<br>④ 150×6 = (75×2)×6<br>⑤ 25×3×12 = 25×36</small></div>
+          <div class="mathbox" style="background:#fff;color:#1b2536;text-align:left;font-size:14px;line-height:1.9">나만의 방법 ⑥~⑫<small style="color:#4a5568">⑥ 75×8 + 75×4 = 600+300<br>⑦ (80−5)×12<br>⑧ 75×(12) = 75×6×2<br>… 직접 더 찾아보세요!<br>“왜 이 방법이 되는지” 설명할 수 있으면 진짜 이해한 거예요.</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway" style="background:linear-gradient(120deg,#1b2536,#2b3a63)">
+      <h4>이 수업이 남기는 것</h4>
+      <div class="row3">
+        <div><b style="color:#8fd9ff">① 질문하는 힘</b><br>AI의 답을 그대로 믿지 않고 의심한다.</div>
+        <div><b style="color:#8fd9ff">② 열린 사고</b><br>정답보다 ‘더 좋은 방법’을 계속 찾는다.</div>
+        <div><b style="color:#8fd9ff">③ 데이터로 판단</b><br>감이 아닌 근거로 결정한다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>AI × 수학 × 마케팅</b> · 데이터로 설득하는 문과형 마케터 되기<br>
+    강사 이애진 &nbsp;|&nbsp; 수학과 인공지능을 잇는 인터랙티브 교안</p>
+  </div>
+</footer>
+
+<script>
+/* teacher toggle */
+/* ===== L1 · 흑백 행렬 그리기 ===== */
+(function(){
+  const N=10, grid=document.getElementById('pixGrid'), mat=document.getElementById('pixMatrix');
+  if(!grid) return;
+  let vals=Array.from({length:N*N},()=>255), painting=false;
+  const cells=[], mcells=[];
+  for(let i=0;i<N*N;i++){
+    const c=document.createElement('div'); c.className='pc';
+    c.addEventListener('mousedown',e=>{painting=true; darken(i); e.preventDefault();});
+    c.addEventListener('mouseenter',()=>{ if(painting) paintStep(i); });
+    grid.appendChild(c); cells.push(c);
+    const m=document.createElement('div'); m.className='mc'; mat.appendChild(m); mcells.push(m);
+  }
+  document.addEventListener('mouseup',()=>painting=false);
+  grid.addEventListener('touchstart',e=>{painting=true; const i=idxT(e); if(i>=0)darken(i); e.preventDefault();},{passive:false});
+  grid.addEventListener('touchmove',e=>{ const i=idxT(e); if(i>=0&&painting)paintStep(i); e.preventDefault();},{passive:false});
+  document.addEventListener('touchend',()=>painting=false);
+  function idxT(e){const t=e.touches[0]; return cells.indexOf(document.elementFromPoint(t.clientX,t.clientY));}
+  function darken(i){ vals[i]=Math.max(0, vals[i]-85); if(vals[i]<0) vals[i]=255; render(); }
+  function paintStep(i){ if(vals[i]>0){ vals[i]=Math.max(0, vals[i]-85); render(); } }
+  function render(){
+    for(let i=0;i<N*N;i++){ const v=vals[i];
+      cells[i].style.background=`rgb(${v},${v},${v})`;
+      mcells[i].textContent=v;
+      mcells[i].classList.toggle('on', v!==255);
+    }
+  }
+  document.getElementById('pixClear').onclick=()=>{vals=vals.map(()=>255); render();};
+  render();
+})();
+
+/* ===== L1 · RGB 텐서 그리기 ===== */
+(function(){
+  const N=10, grid=document.getElementById('rgbGrid'), tab=document.getElementById('rgbTensor');
+  if(!grid) return;
+  const R=document.getElementById('rS'),G=document.getElementById('gS'),B=document.getElementById('bS');
+  const selTxt=document.getElementById('rgbSel');
+  let px=Array.from({length:N*N},()=>({r:255,g:255,b:255})), sel=-1, painting=false;
+  const cells=[], tcells=[];
+  for(let i=0;i<N*N;i++){
+    const c=document.createElement('div'); c.className='pc';
+    c.addEventListener('mousedown',e=>{painting=true; paint(i); e.preventDefault();});
+    c.addEventListener('mouseenter',()=>{ if(painting) paint(i); });
+    grid.appendChild(c); cells.push(c);
+    const t=document.createElement('div'); t.className='tc'; tab.appendChild(t); tcells.push(t);
+  }
+  document.addEventListener('mouseup',()=>painting=false);
+  grid.addEventListener('touchstart',e=>{painting=true; const i=idxT(e); if(i>=0)paint(i); e.preventDefault();},{passive:false});
+  grid.addEventListener('touchmove',e=>{ const i=idxT(e); if(i>=0&&painting)paint(i); e.preventDefault();},{passive:false});
+  document.addEventListener('touchend',()=>painting=false);
+  function idxT(e){const t=e.touches[0]; return cells.indexOf(document.elementFromPoint(t.clientX,t.clientY));}
+  function cur(){return {r:+R.value,g:+G.value,b:+B.value};}
+  function paint(i){ px[i]=cur(); sel=i; render(); }
+  [R,G,B].forEach(s=>s.addEventListener('input',()=>{
+    document.getElementById('rV').textContent=R.value;
+    document.getElementById('gV').textContent=G.value;
+    document.getElementById('bV').textContent=B.value;
+    if(sel>=0) px[sel]=cur(); render();
+  }));
+  function render(){
+    for(let i=0;i<N*N;i++){ const {r,g,b}=px[i];
+      cells[i].style.background=`rgb(${r},${g},${b})`;
+      cells[i].classList.toggle('sel', i===sel);
+      tcells[i].textContent=`(${r},${g},${b})`;
+      tcells[i].classList.toggle('on', !(r===255&&g===255&&b===255));
+    }
+    if(sel>=0) selTxt.textContent=`선택: (${Math.floor(sel/N)}, ${sel%N})`;
+  }
+  document.getElementById('rgbClear').onclick=()=>{px=px.map(()=>({r:255,g:255,b:255})); sel=-1; selTxt.textContent='선택: (–, –)'; render();};
+  render();
+})();
+
+/* ===== L1 · 밝기 행렬연산 ===== */
+(function(){
+  const base=document.getElementById('imgBase'),out=document.getElementById('imgOut'),s=document.getElementById('brightS');
+  if(!base) return;
+  const bc=base.getContext('2d'),oc=out.getContext('2d'),W=120,H=120;
+  const img=[];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const v=90+80*Math.sin(x/14)*Math.cos(y/18)+ (x+y)/4;
+    img.push(Math.max(0,Math.min(255,v)));
+  }
+  function draw(ctx,add){
+    const d=ctx.createImageData(W,H);
+    for(let i=0;i<W*H;i++){ const v=Math.max(0,Math.min(255,img[i]+add));
+      d.data[i*4]=v;d.data[i*4+1]=v;d.data[i*4+2]=v;d.data[i*4+3]=255; }
+    ctx.putImageData(d,0,0);
+  }
+  function up(){ const a=+s.value;
+    document.getElementById('brightV').textContent=(a>=0?'+':'')+a;
+    document.getElementById('brightV2').textContent=(a>=0?'+':'')+a;
+    draw(bc,0); draw(oc,a); }
+  s.addEventListener('input',up); up();
+})();
+/* ===== L2 · 실시간 미분 계산기 ===== */
+(function(){
+  const cv=document.getElementById('gdCanvas'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width,H=cv.height;
+  const f=x=>0.5*x*x, df=x=>x;
+  let x=-3;
+  const X0=W/2, Y0=H-38, sx=46, sy=12.5;
+  const toPX=v=>X0+v*sx, toPY=v=>Y0-v*sy;
+  const treasure=document.getElementById('gdTreasure');
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#eef2fb'; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,Y0);ctx.lineTo(W,Y0);ctx.moveTo(X0,0);ctx.lineTo(X0,H);ctx.stroke();
+    // parabola
+    ctx.strokeStyle='#7b6cf0'; ctx.lineWidth=4; ctx.beginPath();
+    for(let px=0;px<=W;px++){ const xx=(px-X0)/sx, py=toPY(f(xx)); if(px===0)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+    ctx.stroke();
+    // treasure marker
+    ctx.font='24px serif'; ctx.textAlign='center'; ctx.fillText('🎁',toPX(0),toPY(0)+2);
+    const slope=df(x), y=f(x);
+    // tangent
+    ctx.strokeStyle='#ffb454'; ctx.lineWidth=3; ctx.setLineDash([7,5]);
+    ctx.beginPath(); const x1=x-2.4,x2=x+2.4;
+    ctx.moveTo(toPX(x1),toPY(y+slope*(x1-x))); ctx.lineTo(toPX(x2),toPY(y+slope*(x2-x))); ctx.stroke(); ctx.setLineDash([]);
+    // character
+    ctx.font='26px serif'; ctx.fillText('🤖',toPX(x),toPY(y)-14);
+    ctx.fillStyle='#e2683b'; ctx.beginPath(); ctx.arc(toPX(x),toPY(y),7,0,7); ctx.fill();
+    // UI update
+    const xs=x.toFixed(1), ss=slope.toFixed(1), sp=(slope>=0?'+':'')+ss;
+    document.getElementById('gdX').textContent=xs;
+    document.getElementById('gdSlope').textContent=sp;
+    document.getElementById('cbX').textContent=xs;
+    document.getElementById('cbCalc').textContent=`f′(x) = (2 × 0.5) × (${xs}) = ${ss}`;
+    document.getElementById('cbSlope').textContent=ss;
+    const msg=document.getElementById('gdMsg'), found=Math.abs(slope)<0.12;
+    treasure.classList.toggle('show',found);
+    if(found){ msg.innerHTML='🎉 <span style="color:#12a594">기울기 ≈ 0 — 골짜기 바닥(정답)에 도착했어요!</span>'; }
+    else if(slope<0){ msg.innerHTML='기울기가 <b>음수</b> → <b>오른쪽(+)</b>으로 가면 바닥에 가까워져요.'; }
+    else { msg.innerHTML='기울기가 <b>양수</b> → <b>왼쪽(−)</b>으로 가면 바닥에 가까워져요.'; }
+  }
+  function step(d){ x=Math.max(-6,Math.min(6, +(x+d).toFixed(2))); draw(); }
+  document.getElementById('gdLeft').onclick=()=>step(-0.2);
+  document.getElementById('gdRight').onclick=()=>step(0.2);
+  document.getElementById('gdReset').onclick=()=>{x=-3;draw();};
+  document.getElementById('gdAgain').onclick=()=>{x=-3;draw();};
+  draw();
+})();
+/* ===== L3 · 취향지도 거리 계산기 ===== */
+(function(){
+  const cv=document.getElementById('tasteCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width,H=cv.height, pad=44;
+  // domain 0~10 both axes
+  const toPX=v=>pad+v*(W-2*pad)/10, toPY=v=>H-pad-v*(H-2*pad)/10;
+  const items=[
+    {n:'🎬 액션 히어로',x:8.5,y:2.0,c:'#e2683b'},
+    {n:'💘 로맨스 명작',x:2.0,y:8.6,c:'#e23b8f'},
+    {n:'👻 공포 스릴러',x:6.5,y:6.8,c:'#7b4bd6'},
+    {n:'😂 코미디',x:3.5,y:3.0,c:'#f0a92b'},
+    {n:'🚀 SF 대작',x:9.0,y:7.5,c:'#3b6ef5'},
+    {n:'🎻 다큐/예술',x:1.6,y:1.8,c:'#12a594'},
+  ];
+  let me=null;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // grid
+    ctx.strokeStyle='#eef2fb'; ctx.lineWidth=1;
+    for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(toPX(i),toPY(0));ctx.lineTo(toPX(i),toPY(10));ctx.stroke();
+      ctx.beginPath();ctx.moveTo(toPX(0),toPY(i));ctx.lineTo(toPX(10),toPY(i));ctx.stroke();}
+    // axes
+    ctx.strokeStyle='#c7cfdd';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(toPX(0),toPY(0));ctx.lineTo(toPX(10),toPY(0));ctx.moveTo(toPX(0),toPY(0));ctx.lineTo(toPX(0),toPY(10));ctx.stroke();
+    ctx.fillStyle='#8a94a6';ctx.font='12px sans-serif';ctx.textAlign='center';
+    ctx.fillText('액션·SF 선호도 →',W/2,H-14);
+    ctx.save();ctx.translate(16,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('로맨스·감성 선호도 →',0,0);ctx.restore();
+    // nearest
+    let near=null,nd=1e9;
+    if(me){ items.forEach(it=>{const d=Math.hypot(it.x-me.x,it.y-me.y); if(d<nd){nd=d;near=it;}}); }
+    // line to nearest
+    if(me&&near){ ctx.strokeStyle='#12a594';ctx.lineWidth=2.5;ctx.setLineDash([5,4]);
+      ctx.beginPath();ctx.moveTo(toPX(me.x),toPY(me.y));ctx.lineTo(toPX(near.x),toPY(near.y));ctx.stroke();ctx.setLineDash([]); }
+    // items
+    items.forEach(it=>{
+      const r=(near===it&&me)?12:8;
+      ctx.fillStyle=it.c; ctx.beginPath();ctx.arc(toPX(it.x),toPY(it.y),r,0,7);ctx.fill();
+      if(near===it&&me){ctx.strokeStyle='#12a594';ctx.lineWidth=3;ctx.stroke();}
+      ctx.fillStyle='#1b2536';ctx.font='700 11px sans-serif';ctx.textAlign='left';
+      ctx.fillText(it.n,toPX(it.x)+r+3,toPY(it.y)+4);
+    });
+    // me
+    if(me){ ctx.fillStyle='#111'; ctx.beginPath();ctx.arc(toPX(me.x),toPY(me.y),9,0,7);ctx.fill();
+      ctx.fillStyle='#fff';ctx.font='700 10px sans-serif';ctx.textAlign='center';ctx.fillText('나',toPX(me.x),toPY(me.y)+3.5); }
+    // result
+    if(me&&near){
+      document.getElementById('tasteResult').innerHTML=
+        `📍 나의 점 (${me.x.toFixed(1)}, ${me.y.toFixed(1)}) → 가장 가까운 이웃은 <span style="color:${near.c}">${near.n}</span> · 거리 <b>${nd.toFixed(2)}</b>`;
+      const sorted=items.map(it=>({...it,d:Math.hypot(it.x-me.x,it.y-me.y)})).sort((a,b)=>a.d-b.d);
+      document.getElementById('tasteList').innerHTML='<table class="data"><tr><th>순위</th><th>콘텐츠</th><th>거리 d</th></tr>'+
+        sorted.map((it,i)=>`<tr${i===0?' style="background:#e0f5f1;font-weight:800"':''}><td>${i+1}</td><td style="text-align:left">${it.n}</td><td>${it.d.toFixed(2)}</td></tr>`).join('')+'</table>';
+    }
+  }
+  cv.addEventListener('click',e=>{
+    const r=cv.getBoundingClientRect(), sx=cv.width/r.width, sy=cv.height/r.height;
+    const px=(e.clientX-r.left)*sx, py=(e.clientY-r.top)*sy;
+    const x=(px-pad)/((W-2*pad)/10), y=(H-pad-py)/((H-2*pad)/10);
+    me={x:Math.max(0,Math.min(10,x)),y:Math.max(0,Math.min(10,y))}; draw();
+  });
+  draw();
+})();
+/* ===== L4-1 · A/B CTR 계산기 ===== */
+(function(){
+  const ids=['expA','clkA','expB','clkB'].map(i=>document.getElementById(i));
+  if(ids.some(x=>!x)) return;
+  const chart=document.getElementById('abChart'), cx=chart.getContext('2d');
+  function up(){
+    const eA=+ids[0].value,cA=+ids[1].value,eB=+ids[2].value,cB=+ids[3].value;
+    const ctrA=eA>0?cA/eA*100:0, ctrB=eB>0?cB/eB*100:0;
+    document.getElementById('ctrA').textContent=ctrA.toFixed(1)+'%';
+    document.getElementById('ctrB').textContent=ctrB.toFixed(1)+'%';
+    const win = ctrA===ctrB?null:(ctrA>ctrB?'A':'B');
+    document.getElementById('judgeA').innerHTML = ctrA>=ctrB?'<b style="color:#12a594">▲ 예산 증액</b>':'유지·검토';
+    document.getElementById('judgeB').innerHTML = ctrB>ctrA?'<b style="color:#12a594">▲ 예산 증액</b>':'유지·검토';
+    const tot=ctrA+ctrB, budA=tot>0?1000000*ctrA/tot:0, budB=tot>0?1000000*ctrB/tot:0;
+    document.getElementById('budA').textContent=Math.round(budA).toLocaleString();
+    document.getElementById('budB').textContent=Math.round(budB).toLocaleString();
+    document.getElementById('abVerdict').innerHTML = win?
+      `🏆 <span style="color:var(--mkt)">${win}안</span>의 승리! CTR ${(win==='A'?ctrA:ctrB).toFixed(1)}% — 더 효율적인 광고에 예산을 집중합니다.`:
+      '두 광고의 효율이 같습니다.';
+    // chart
+    const W=chart.width,H=chart.height,base=H-30,mx=Math.max(ctrA,ctrB,1);
+    cx.clearRect(0,0,W,H);
+    cx.strokeStyle='#e5e9f2';cx.beginPath();cx.moveTo(40,base);cx.lineTo(W-10,base);cx.stroke();
+    const bars=[['A안',ctrA,'#b79bff'],['B안',ctrB,'#8b5cf6']];
+    bars.forEach((b,i)=>{ const bw=90,x=90+i*150,h=(b[1]/mx)*(base-30);
+      cx.fillStyle=b[2]; cx.fillRect(x,base-h,bw,h);
+      cx.fillStyle='#1b2536';cx.font='700 13px sans-serif';cx.textAlign='center';
+      cx.fillText(b[1].toFixed(1)+'%',x+bw/2,base-h-8);
+      cx.fillStyle='#4a5568';cx.font='13px sans-serif';cx.fillText(b[0],x+bw/2,base+18); });
+    cx.fillStyle='#8a94a6';cx.font='11px sans-serif';cx.textAlign='left';cx.fillText('CTR 비교',10,16);
+  }
+  ids.forEach(i=>i.addEventListener('input',up)); up();
+})();
+/* ===== L4-2 · 최적의 선 찾기 게임 ===== */
+(function(){
+  const cv=document.getElementById('regCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=44;
+  const P=[[10,32],[15,26],[20,50],[25,58],[30,40],[35,72],[40,90],[45,96]];
+  const AI_A=1.94, AI_B=4.57, Xmin=0,Xmax=50,Ymin=0,Ymax=110;
+  const sx=x=>pad+(x-Xmin)/(Xmax-Xmin)*(W-2*pad);
+  const sy=y=>H-pad-(y-Ymin)/(Ymax-Ymin)*(H-2*pad);
+  const sA=document.getElementById('regA'), sB=document.getElementById('regB'), sX=document.getElementById('regX');
+  const sse=(a,b)=>P.reduce((s,p)=>s+(p[1]-(a*p[0]+b))**2,0);
+  const bestSSE=sse(AI_A,AI_B), worst=4800;
+  function draw(){
+    const a=+sA.value,b=+sB.value;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#f0eef5';ctx.lineWidth=1;
+    for(let gx=10;gx<=Xmax;gx+=10){ctx.beginPath();ctx.moveTo(sx(gx),sy(Ymin));ctx.lineTo(sx(gx),sy(Ymax));ctx.stroke();
+      ctx.fillStyle='#c3c9d6';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(gx,sx(gx),H-pad+14);}
+    for(let gy=0;gy<=100;gy+=20){ctx.beginPath();ctx.moveTo(sx(Xmin),sy(gy));ctx.lineTo(sx(Xmax),sy(gy));ctx.stroke();
+      ctx.fillStyle='#c3c9d6';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(gy,pad-5,sy(gy)+3);}
+    ctx.strokeStyle='#c7cfdd';ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.moveTo(pad,sy(Ymin));ctx.lineTo(W-pad,sy(Ymin));ctx.moveTo(pad,pad);ctx.lineTo(pad,H-pad);ctx.stroke();
+    ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('광고비 x (만원)',W/2,H-8);
+    ctx.save();ctx.translate(12,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('매출 y (만원)',0,0);ctx.restore();
+    // student line
+    ctx.strokeStyle='#ec5f8a';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(sx(Xmin),sy(a*Xmin+b));ctx.lineTo(sx(Xmax),sy(a*Xmax+b));ctx.stroke();
+    // residuals (red error lines)
+    ctx.strokeStyle='rgba(239,68,68,.7)';ctx.lineWidth=2.2;
+    P.forEach(p=>{ctx.beginPath();ctx.moveTo(sx(p[0]),sy(p[1]));ctx.lineTo(sx(p[0]),sy(a*p[0]+b));ctx.stroke();});
+    // points
+    P.forEach(p=>{ctx.beginPath();ctx.arc(sx(p[0]),sy(p[1]),6,0,7);ctx.fillStyle='#3b6ef5';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();});
+    const e=sse(a,b);
+    document.getElementById('regAv').textContent=a.toFixed(2);
+    document.getElementById('regBv').textContent=b.toFixed(2);
+    document.getElementById('regEq').textContent='y = '+a.toFixed(2)+'x + '+b.toFixed(2);
+    document.getElementById('regErr').textContent=Math.round(e).toLocaleString();
+    const pct=Math.max(2,Math.min(100,100*(1-(e-bestSSE)/(worst-bestSSE))));
+    document.getElementById('regFit').style.width=pct+'%';
+    let msg='';
+    if(e<=bestSSE*1.2) msg='🎉 거의 최적선! AI와 거의 같아요';
+    else if(e<=bestSSE*2.5) msg='👍 꽤 잘 맞췄어요! 조금만 더';
+    else if(e<=bestSSE*6) msg='🙂 점점 가까워지고 있어요';
+    document.getElementById('regMsg').textContent=msg;
+    const x=+sX.value, y=a*x+b;
+    document.getElementById('regXv').textContent=x;
+    document.getElementById('regCalc').textContent=a.toFixed(2)+'×'+x+' + '+b.toFixed(2)+' = '+y.toFixed(2);
+    document.getElementById('regY').textContent=y.toFixed(1)+'만원';
+  }
+  sA.addEventListener('input',draw); sB.addEventListener('input',draw); sX.addEventListener('input',draw);
+  document.getElementById('regAI').addEventListener('click',()=>{
+    const a0=+sA.value,b0=+sB.value; let t=0;
+    const iv=setInterval(()=>{t+=0.08; if(t>=1){t=1;clearInterval(iv);}
+      sA.value=(a0+(AI_A-a0)*t).toFixed(2); sB.value=(b0+(AI_B-b0)*t).toFixed(2); draw();},28);
+  });
+  draw();
+})();
+/* ===== L4-3 · 가중치 종합점수 ===== */
+(function(){
+  const s=document.getElementById('wSlider'); if(!s) return;
+  // normalized metrics (0~1)
+  const A={clk:0.467, sat:0.90}, B={clk:0.533, sat:0.45};
+  function up(){
+    const wc=+s.value/100, ws=1-wc;
+    document.getElementById('wClk').textContent=+s.value;
+    document.getElementById('wSat').textContent=100-+s.value;
+    const sA=A.clk*wc+A.sat*ws, sB=B.clk*wc+B.sat*ws;
+    document.getElementById('scoreA').textContent=sA.toFixed(2);
+    document.getElementById('scoreB').textContent=sB.toFixed(2);
+    const cA=document.getElementById('cardA'), cB=document.getElementById('cardB');
+    cA.style.outline = sA>=sB?'3px solid #5b6ee0':'none';
+    cB.style.outline = sB>sA?'3px solid #ec5f8a':'none';
+    const v=document.getElementById('wVerdict');
+    if(Math.abs(sA-sB)<0.005){ v.innerHTML='⚖️ <span style="color:var(--muted)">완벽한 균형점 — 두 안의 종합점수가 같습니다.</span>'; }
+    else if(sA>sB){ v.innerHTML='🏆 <span style="color:#5b6ee0">A안(감성) 선택</span> — 장기 만족·브랜드 충성도를 중시하는 결정.'; }
+    else { v.innerHTML='🏆 <span style="color:#ec5f8a">B안(자극) 선택</span> — 단기 클릭·수익을 중시하는 결정.'; }
+  }
+  s.addEventListener('input',up); up();
+})();
+/* ===== L4-3 · 수학→AI 총정리 지도 ===== */
+(function(){
+  if(!document.getElementById('mapDetail')) return;
+  const MAP={
+    mat:{ic:'👁️',t:'행렬·텐서',sub:'1차시 · AI의 눈',math:'가로세로로 숫자가 놓인 판이 <b>행렬</b>, 그게 겹겹이 쌓이면 <b>텐서</b>예요.',ai:'AI는 사진을 이 숫자판으로 바꿔서 “봅니다”. 픽셀 하나하나가 숫자!',life:'얼굴인식 잠금해제 · 인스타 필터 · 자율주행 카메라 · 무인매장 자동결제'},
+    dif:{ic:'🧠',t:'미분·경사하강',sub:'2차시 · AI의 뇌',math:'<b>기울기(미분)</b>를 나침반 삼아 가장 낮은 골짜기(오차 최소)로 한 걸음씩 내려가요.',ai:'AI는 틀린 만큼(오차) 조금씩 고치며 “스스로 학습”해요.',life:'쓸수록 똑똑해지는 유튜브·넷플릭스 추천 · 갈수록 자연스러워지는 번역기'},
+    dis:{ic:'📏',t:'거리',sub:'3차시 · AI의 판단',math:'두 점 사이 <b>거리(피타고라스)</b>. 가까울수록 비슷하다!',ai:'AI는 “가까우면 비슷하다”로 추천하고, 묶고, 걸러내요.',life:'“함께 본 상품” 추천 · 비슷한 고객 세분화 · 이상거래(사기) 탐지'},
+    prob:{ic:'🎲',t:'확률·베이즈',sub:'3차시 · AI의 판단',math:'100명 중 몇 명? 새 단서를 보면 확률을 업데이트하는 <b>베이즈</b>.',ai:'AI는 “무조건”이 아니라 “<b>확률</b>”로 유연하게 판단해요.',life:'스팸메일 필터 · 장바구니 리타겟팅 광고 · 질병 위험 예측'},
+    reg:{ic:'📈',t:'회귀·상관',sub:'4차시 · 미래 예측',math:'점들을 가장 잘 지나는 선 <b>y=ax+b</b>. 상관계수로 관계의 세기도 재요.',ai:'AI는 과거 데이터로 “아직 오지 않은 미래”를 예측해요.',life:'광고비 대비 매출 예측 · 수요·재고 예측 · 날씨·주가 예측'}
+  };
+  const row=(label,color,txt)=>'<div style="display:flex;gap:12px;padding:12px 16px;align-items:flex-start;border-top:1px solid #f0f0f5"><b style="color:'+color+';flex:none;min-width:120px">'+label+'</b><span style="flex:1">'+txt+'</span></div>';
+  function render(k){const d=MAP[k];
+    document.getElementById('mapDetail').innerHTML=
+      '<div style="background:linear-gradient(120deg,#5b6ee0,#8b5cf6);color:#fff;padding:14px 16px"><span style="font-size:22px">'+d.ic+'</span> <b style="font-size:18px">'+d.t+'</b> <span style="opacity:.85;font-size:13px">· '+d.sub+'</span></div>'+
+      '<div style="background:#fff">'+row('🔢 수학','#5b6ee0',d.math)+row('🤖 AI가 하는 일','#8b5cf6',d.ai)+row('🌍 우리 삶·마케팅','#12a594',d.life)+'</div>';
+  }
+  const mbtns=[...document.querySelectorAll('.map-btn')];
+  function mstyle(k){mbtns.forEach(b=>{const on=b.dataset.map===k;b.style.background=on?'#5b6ee0':'#fff';b.style.color=on?'#fff':'#5b6ee0';b.style.border='1.6px solid #5b6ee0';b.style.fontWeight='700';});}
+  mbtns.forEach(b=>b.addEventListener('click',()=>{render(b.dataset.map);mstyle(b.dataset.map);}));
+  mstyle('mat'); render('mat');
+})();
+
+
+/* ===== L1 · 합성곱 챌린지 게임 ===== */
+(function(){
+  const app=document.getElementById('cgApp'); if(!app) return;
+  const S=5, TOTAL=9;
+  const patterns=[
+    {name:'십자가',m:[[1,1,9,1,1],[1,1,9,1,1],[9,9,9,9,9],[1,1,9,1,1],[1,1,9,1,1]]},
+    {name:'네모 링',m:[[1,1,1,1,1],[1,9,9,9,1],[1,9,1,9,1],[1,9,9,9,1],[1,1,1,1,1]]},
+    {name:'대각선',m:[[9,2,1,1,1],[2,9,2,1,1],[1,2,9,2,1],[1,1,2,9,2],[1,1,1,2,9]]},
+    {name:'수직 경계',m:[[1,1,9,9,9],[1,1,9,9,9],[1,1,9,9,9],[1,1,9,9,9],[1,1,9,9,9]]}
+  ];
+  const bg=['#f0fdf4','#dcfce7','#bbf7d0','#86efac','#4ade80','#22c55e','#16a34a','#15803d','#166534','#14532d'];
+  const fcol=v=>v>=5?'#fff':'#14532d';
+  const filt=[[1,1,1],[1,1,1],[1,1,1]];
+  const $=id=>document.getElementById(id);
+  let img,res,order,idx,target,ans,correct,t0,timer,pattern;
+  function fmt(x){return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');}
+  function show(scr){ ['cgStart','cgGame','cgResult'].forEach(k=>$(k).classList.toggle('cg-hidden',k!==scr)); }
+  function conv(r,c){ let s=0; for(let i=0;i<3;i++)for(let j=0;j<3;j++) s+=img[r+i][c+j]*filt[i][j]; return s; }
+  function start(){
+    pattern=patterns[Math.floor(Math.random()*patterns.length)];
+    img=pattern.m.map(r=>r.slice());
+    res=[[null,null,null],[null,null,null],[null,null,null]];
+    order=[]; for(let r=0;r<3;r++)for(let c=0;c<3;c++)order.push({r:r,c:c});
+    for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i];order[i]=order[j];order[j]=t; }
+    idx=0; correct=0;
+    $('cgImgTitle').textContent='🖼️ 입력 이미지 ('+pattern.name+' 패턴)';
+    show('cgGame'); t0=Date.now(); clearInterval(timer); timer=setInterval(tick,500); tick(); loadStage();
+  }
+  function tick(){ $('cgTime').textContent=fmt(Math.floor((Date.now()-t0)/1000)); }
+  function loadStage(){
+    target=order[idx]; ans=conv(target.r,target.c);
+    $('cgStage').textContent=idx+1;
+    $('cgFb').textContent=''; const inp=$('cgInput'); inp.value=''; inp.disabled=false;
+    const sb=$('cgSubmit'); sb.disabled=false; sb.textContent='결과 확인하기!'; sb.onclick=submit;
+    $('cgSolution').classList.add('cg-hidden');
+    const cr=target.r+2, cc=target.c+2;
+    $('cgQ').innerHTML='입력의 <b>('+cr+'행, '+cc+'열)</b> 중심 3×3 영역을 계산하면, 결과 행렬의 <b>('+(target.r+1)+'행, '+(target.c+1)+'열)</b> 자리(노란 ?)로 들어가요!';
+    render(); inp.focus();
+  }
+  function render(){
+    const gi=$('cgImg'); gi.innerHTML='';
+    for(let r=0;r<S;r++)for(let c=0;c<S;c++){ const d=document.createElement('div'); const v=img[r][c];
+      d.className='cg-cell'; d.textContent=v; d.style.background=bg[v]; d.style.color=fcol(v);
+      if(r>=target.r&&r<target.r+3&&c>=target.c&&c<target.c+3) d.classList.add('win');
+      gi.appendChild(d); }
+    const gf=$('cgFilt'); gf.innerHTML='';
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){ const d=document.createElement('div'); d.className='cg-fcell'; d.textContent=filt[i][j]; gf.appendChild(d); }
+    const gr=$('cgRes'); gr.innerHTML='';
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){ const d=document.createElement('div'); d.className='cg-rcell';
+      if(r===target.r&&c===target.c){ d.classList.add('target'); d.textContent='?'; }
+      else if(res[r][c]!==null){ d.classList.add('filled'); d.textContent=res[r][c]; }
+      gr.appendChild(d); }
+  }
+  function submit(){
+    const inp=$('cgInput'), v=parseInt(inp.value); if(isNaN(v)) return;
+    inp.disabled=true; res[target.r][target.c]=ans; render();
+    const fb=$('cgFb'), last=idx>=TOTAL-1, sb=$('cgSubmit');
+    if(v===ans){
+      fb.innerHTML='<span style="color:#12a794">✨ 완벽해요! 결과에 쏙 들어갔어요!</span>'; correct++;
+      sb.disabled=false; sb.textContent=last?'최종 결과 보기 🎁':'다음 칸으로! 🚀'; sb.onclick=next;
+    } else {
+      fb.innerHTML='<span style="color:#e2683b">🥲 아쉬워요! 올바른 값은 '+ans+' 였어요.</span>';
+      sb.disabled=true;
+      let h=''; for(let i=0;i<3;i++)for(let j=0;j<3;j++){ const a=img[target.r+i][target.c+j],b=filt[i][j];
+        h+='<div class="cg-tcell">'+a+' × '+b+' = '+(a*b)+'</div>'; }
+      $('cgTrace').innerHTML=h+'<div class="cg-tsum" style="grid-column:1/-1">9개를 더하면 = <span style="color:#e2683b;font-size:20px">'+ans+'</span></div>';
+      $('cgNext').textContent=last?'최종 결과 보기 🎁':'다음 칸으로! 🚀';
+      $('cgSolution').classList.remove('cg-hidden');
+    }
+  }
+  function next(){ if(idx>=TOTAL-1){ finish(); } else { idx++; loadStage(); } }
+  function finish(){
+    clearInterval(timer); const e=Math.floor((Date.now()-t0)/1000);
+    $('cgFinalTime').textContent=fmt(e); $('cgFinalScore').textContent=correct+' / 9'; $('cgFinalName').textContent=pattern.name;
+    const oi=$('cgFinalImg'); oi.innerHTML='';
+    for(let r=0;r<S;r++)for(let c=0;c<S;c++){ const d=document.createElement('div'); const v=img[r][c]; d.className='cg-cell'; d.textContent=v; d.style.background=bg[v]; d.style.color=fcol(v); oi.appendChild(d); }
+    let mx=0,mn=999,full=[];
+    for(let r=0;r<3;r++){ full[r]=[]; for(let c=0;c<3;c++){ const sm=conv(r,c); full[r][c]=sm; if(sm>mx)mx=sm; if(sm<mn)mn=sm; } }
+    const fr=$('cgFinalRes'); fr.innerHTML='';
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){ const d=document.createElement('div'); d.className='cg-rcell filled'; const sm=full[r][c]; d.textContent=sm;
+      const t=mx===mn?0.5:(sm-mn)/(mx-mn); d.style.background='rgba(16,185,129,'+(0.15+t*0.7).toFixed(2)+')'; d.style.color=t>0.5?'#fff':'#065f46'; d.style.border='none'; fr.appendChild(d); }
+    $('cgRank').textContent = correct===9 ? '🏆 9칸 전부 정답! 완벽해요! 시간 인증에 도전하세요!' : correct>=6 ? '⭐ 잘했어요! 조금만 더 정확하게!' : '🍀 끝까지 해냈어요! 다시 도전해봐요!';
+    show('cgResult');
+  }
+  $('cgStartBtn').onclick=start;
+  $('cgNext').onclick=next;
+  $('cgReset').onclick=()=>show('cgStart');
+  $('cgInput').addEventListener('keypress',e=>{ if(e.key==='Enter'&&!$('cgSubmit').disabled) $('cgSubmit').click(); });
+  show('cgStart');
+})();
+/* ===== L4-2 · 상관계수 체험 (양·음 두 예시) ===== */
+function makeCorr(cfg){
+  const cv=document.getElementById(cfg.cv); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=38;
+  const toPX=x=>pad+x*(W-2*pad)/10, toPY=y=>H-pad-y*(H-2*pad)/10;
+  let pts=[];
+  const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  function pearson(){ const n=pts.length; if(n<2)return null;
+    const mx=mean(pts.map(p=>p.x)),my=mean(pts.map(p=>p.y));
+    let sxy=0,sxx=0,syy=0; pts.forEach(p=>{const dx=p.x-mx,dy=p.y-my;sxy+=dx*dy;sxx+=dx*dx;syy+=dy*dy;});
+    if(sxx===0||syy===0)return null; return sxy/Math.sqrt(sxx*syy); }
+  function trend(){ const n=pts.length; if(n<2)return null;
+    const mx=mean(pts.map(p=>p.x)),my=mean(pts.map(p=>p.y));
+    let sxy=0,sxx=0; pts.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)*(p.x-mx);});
+    if(sxx===0)return null; const a=sxy/sxx; return {a:a,b:my-a*mx}; }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#eef2fb';ctx.lineWidth=1;
+    for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(toPX(i),toPY(0));ctx.lineTo(toPX(i),toPY(10));ctx.stroke();ctx.beginPath();ctx.moveTo(toPX(0),toPY(i));ctx.lineTo(toPX(10),toPY(i));ctx.stroke();}
+    ctx.strokeStyle='#c7cfdd';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(toPX(0),toPY(0));ctx.lineTo(toPX(10),toPY(0));ctx.moveTo(toPX(0),toPY(0));ctx.lineTo(toPX(0),toPY(10));ctx.stroke();
+    ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(cfg.xlab,W/2,H-12);
+    ctx.save();ctx.translate(13,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(cfg.ylab,0,0);ctx.restore();
+    const t=trend();
+    if(t){ ctx.strokeStyle=cfg.line||'#12a594';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(toPX(0),toPY(t.b));ctx.lineTo(toPX(10),toPY(t.a*10+t.b));ctx.stroke(); }
+    pts.forEach(p=>{ctx.fillStyle=cfg.dot||'#3b6ef5';ctx.beginPath();ctx.arc(toPX(p.x),toPY(p.y),5,0,7);ctx.fill();});
+    const r=pearson();
+    document.getElementById(cfg.r).textContent = r===null?'—':(r>=0?'+':'')+r.toFixed(2);
+    document.getElementById(cfg.ptr).style.left = r===null?'50%':(((r+1)/2*100).toFixed(1)+'%');
+    const d=document.getElementById(cfg.desc);
+    if(r===null){ d.textContent=cfg.empty; }
+    else { const a=Math.abs(r),sgn=r>=0?'양(+)':'음(−)';
+      const str=a>=0.7?'강한':a>=0.4?'뚜렷한':a>=0.2?'약한':'거의 없는';
+      d.innerHTML='이 데이터는 <b>'+str+' '+sgn+'의 상관</b>이에요. (점 '+pts.length+'개)'; }
+  }
+  cv.addEventListener('click',e=>{ const rr=cv.getBoundingClientRect(),sx=cv.width/rr.width,sy=cv.height/rr.height;
+    const px=(e.clientX-rr.left)*sx,py=(e.clientY-rr.top)*sy;
+    const x=(px-pad)/((W-2*pad)/10),y=(H-pad-py)/((H-2*pad)/10);
+    if(x>=0&&x<=10&&y>=0&&y<=10){ pts.push({x:x,y:y}); draw(); } });
+  function gen(kind){ pts=[]; for(let i=0;i<12;i++){ const x=0.6+i*0.8+Math.random()*0.4; let y;
+      if(kind==='pos') y=x+(Math.random()*2-1); else if(kind==='neg') y=10-x+(Math.random()*2-1); else y=2+Math.random()*6;
+      pts.push({x:Math.max(0,Math.min(10,x)),y:Math.max(0,Math.min(10,y))}); } draw(); }
+  if(cfg.p1) document.getElementById(cfg.p1).onclick=()=>gen(cfg.p1kind||'pos');
+  if(cfg.pn) document.getElementById(cfg.pn).onclick=()=>gen('neg');
+  if(cfg.p0) document.getElementById(cfg.p0).onclick=()=>gen('rand');
+  document.getElementById(cfg.clr).onclick=()=>{pts=[];draw();};
+  draw();
+}
+makeCorr({cv:'corrCv',r:'corrR',ptr:'corrPtr',desc:'corrDesc',p1:'corrP1',pn:'corrPn',p0:'corrP0',clr:'corrClr',xlab:'광고비 →',ylab:'매출 →',empty:'점을 2개 이상 찍으면 상관계수가 계산돼요.'});
+makeCorr({cv:'corrCv2',r:'corrR2',ptr:'corrPtr2',desc:'corrDesc2',p1:'corrP1_2',p1kind:'neg',p0:'corrP0_2',clr:'corrClr2',xlab:'가격 →',ylab:'판매량 →',line:'#d6336c',dot:'#d6336c',empty:'가격이 높을수록 판매량이 낮은 점들을 찍어 보세요.'});
+/* ===== L3 · 분류 선 긋기 체험 ===== */
+(function(){
+  const cv=document.getElementById('clsCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=34;
+  const toPX=x=>pad+x*(W-2*pad)/10, toPY=y=>H-pad-y*(H-2*pad)/10;
+  const A=[[1,4],[2,5.5],[3,6],[2,7],[4,6.5],[3.5,8],[5,7],[4,8.5],[1,3],[5.5,8],[2.5,4.5],[6,8]];
+  const B=[[3,1],[4,2],[5,3],[4,1.5],[6,4],[5,2],[7,5],[6,3],[8,5],[3.5,1],[7,4],[8,6]];
+  const aS=document.getElementById('clsA'),bS=document.getElementById('clsB');
+  function draw(){
+    const a=+aS.value,b=+bS.value;
+    document.getElementById('clsAv').textContent=a.toFixed(1);
+    document.getElementById('clsBv').textContent=b.toFixed(1);
+    document.getElementById('clsEq').textContent=a.toFixed(1)+'·x + '+b.toFixed(1);
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#e7f2ef';ctx.lineWidth=1;
+    for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(toPX(i),toPY(0));ctx.lineTo(toPX(i),toPY(10));ctx.stroke();ctx.beginPath();ctx.moveTo(toPX(0),toPY(i));ctx.lineTo(toPX(10),toPY(i));ctx.stroke();}
+    ctx.strokeStyle='#bfd8d1';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(toPX(0),toPY(0));ctx.lineTo(toPX(10),toPY(0));ctx.moveTo(toPX(0),toPY(0));ctx.lineTo(toPX(0),toPY(10));ctx.stroke();
+    ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('매운맛 선호 →',W/2,H-10);
+    // boundary
+    ctx.strokeStyle='#12a594';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(toPX(0),toPY(b));ctx.lineTo(toPX(10),toPY(a*10+b));ctx.stroke();
+    let correct=0,total=A.length+B.length;
+    function plot(pt,isA){ const pred=pt[1] > a*pt[0]+b, ok=(pred===isA); if(ok)correct++;
+      ctx.font='17px serif';ctx.textAlign='center';ctx.fillText(isA?'🍰':'🌶️',toPX(pt[0]),toPY(pt[1])+6);
+      if(!ok){ ctx.strokeStyle='#e2683b';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(toPX(pt[0]),toPY(pt[1]),14,0,7);ctx.stroke(); } }
+    A.forEach(p=>plot(p,true)); B.forEach(p=>plot(p,false));
+    const acc=Math.round(correct/total*100);
+    document.getElementById('clsAcc').textContent=acc+'%';
+    document.getElementById('clsMsg').innerHTML = acc===100
+      ? '🎉 <b style="color:#12a594">완벽 분류! 하나의 선으로 둘을 나눴어요.</b>'
+      : '아직 <b style="color:#e2683b">'+(total-correct)+'명</b>이 선 반대쪽에 있어요(빨간 원). 선을 돌리거나 옮겨 보세요.';
+  }
+  aS.addEventListener('input',draw); bS.addEventListener('input',draw);
+  document.getElementById('clsAuto').onclick=()=>{
+    let a=+aS.value,b=+bS.value; const ta=1,tb=0;
+    const iv=setInterval(()=>{ a+=(ta-a)*0.2; b+=(tb-b)*0.2;
+      aS.value=a.toFixed(2); bS.value=b.toFixed(2); draw();
+      if(Math.abs(a-ta)<0.03&&Math.abs(b-tb)<0.05){ aS.value=1; bS.value=0; draw(); clearInterval(iv); } },55);
+  };
+  draw();
+})();
+/* ===== L3 · 군집화 체험 ===== */
+(function(){
+  const cv=document.getElementById('cluCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=34;
+  const toPX=x=>pad+x*(W-2*pad)/10, toPY=y=>H-pad-y*(H-2*pad)/10;
+  const P=[[2,4.2],[2.8,4.9],[1.5,4.6],[2.4,3.4],
+           [5,7],[5.9,6.5],[4.5,6.9],[6.1,7.5],
+           [8,3.1],[8.3,3.9],[7.4,2.6],[8.6,2.5],
+           [4.2,2],[5,1.6],[3.7,1.5],
+           [6.6,5],[3.6,5.6]];
+  const colors=['#3b6ef5','#12a594','#f39a2b','#8b5cf6','#e2683b','#e23b8f','#0891b2','#16a34a'];
+  const dS=document.getElementById('cluD');
+  const dist=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);
+  function draw(){
+    const d=+dS.value; document.getElementById('cluDv').textContent=d.toFixed(1);
+    const par=P.map((_,i)=>i);
+    function find(x){while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;}
+    const edges=[];
+    for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){ if(dist(i,j)<=d){par[find(i)]=find(j);edges.push([i,j]);} }
+    const roots={},cid={}; let k=0;
+    P.forEach((_,i)=>{const r=find(i); if(!(r in roots))roots[r]=k++; cid[i]=roots[r];});
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#eef2fb';ctx.lineWidth=1;
+    for(let g=0;g<=10;g++){ctx.beginPath();ctx.moveTo(toPX(g),toPY(0));ctx.lineTo(toPX(g),toPY(10));ctx.stroke();ctx.beginPath();ctx.moveTo(toPX(0),toPY(g));ctx.lineTo(toPX(10),toPY(g));ctx.stroke();}
+    ctx.strokeStyle='rgba(120,140,180,.35)';ctx.lineWidth=1.5;
+    edges.forEach(e=>{ctx.beginPath();ctx.moveTo(toPX(P[e[0]][0]),toPY(P[e[0]][1]));ctx.lineTo(toPX(P[e[1]][0]),toPY(P[e[1]][1]));ctx.stroke();});
+    P.forEach((p,i)=>{ctx.fillStyle=colors[cid[i]%colors.length];ctx.beginPath();ctx.arc(toPX(p[0]),toPY(p[1]),8,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();});
+    document.getElementById('cluN').textContent=k+'개';
+    const msg=document.getElementById('cluMsg');
+    if(k===1) msg.innerHTML='기준이 너무 커서 <b>전부 한 덩어리</b>로 묶였어요.';
+    else if(k>=P.length-2) msg.innerHTML='아직 <b>거의 다 따로따로</b>예요. 기준을 조금씩 키워 가까운 점끼리 묶어보세요.';
+    else if(k<=5) msg.innerHTML='🎉 <b style="color:#12a594">'+k+'개의 그룹</b>으로 묶였어요! 흩어져 보이던 점에 숨은 구조가 드러났죠?';
+    else msg.innerHTML='<b>'+k+'개</b>의 그룹으로 나뉘었어요. 기준을 더 조절해 보세요.';
+  }
+  dS.addEventListener('input',draw); draw();
+})();
+/* ===== L3 · 논리게이트 선 긋기 챌린지 ===== */
+(function(){
+  const cv=document.getElementById('gateCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=50,D0=-0.3,D1=1.3;
+  const toPX=x=>pad+(x-D0)/(D1-D0)*(W-2*pad), toPY=y=>H-pad-(y-D0)/(D1-D0)*(H-2*pad);
+  const gates={
+    AND:{pts:[[0,0,0],[0,1,0],[1,0,0],[1,1,1]], desc:'두 입력이 <b>모두 1</b>일 때만 결과 1', ans:{a:-1,b:1.5}},
+    OR:{pts:[[0,0,0],[0,1,1],[1,0,1],[1,1,1]], desc:'두 입력 중 <b>하나라도 1</b>이면 결과 1', ans:{a:-1,b:0.5}},
+    XOR:{pts:[[0,0,0],[0,1,1],[1,0,1],[1,1,0]], desc:'두 입력이 <b>서로 다를 때</b>만 결과 1', ans:null}
+  };
+  let cur='AND', iv=null;
+  const aS=document.getElementById('gateA'),bS=document.getElementById('gateB');
+  function table(g){
+    const rows=gates[g].pts.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td><td class="calc">'+p[2]+'</td></tr>').join('');
+    return '<table class="data"><tr><th>x₁</th><th>x₂</th><th>결과 y</th></tr>'+rows+'</table>';
+  }
+  function draw(){
+    const a=+aS.value,b=+bS.value;
+    document.getElementById('gateAv').textContent=a.toFixed(1);
+    document.getElementById('gateBv').textContent=b.toFixed(1);
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#eef2fb';ctx.lineWidth=1;
+    [0,1].forEach(v=>{ctx.beginPath();ctx.moveTo(toPX(v),toPY(D0));ctx.lineTo(toPX(v),toPY(D1));ctx.stroke();ctx.beginPath();ctx.moveTo(toPX(D0),toPY(v));ctx.lineTo(toPX(D1),toPY(v));ctx.stroke();});
+    ctx.strokeStyle='#1b2536';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(toPX(0),toPY(-0.25));ctx.lineTo(toPX(0),toPY(1.25));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(toPX(-0.25),toPY(0));ctx.lineTo(toPX(1.25),toPY(0));ctx.stroke();
+    ctx.fillStyle='#8a94a6';ctx.font='700 13px sans-serif';ctx.textAlign='left';
+    ctx.fillText('x₁',toPX(1.28),toPY(0)+4); ctx.fillText('x₂',toPX(0)-6,toPY(1.3));
+    // separating line
+    ctx.strokeStyle='#e2683b';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(toPX(D0),toPY(a*D0+b));ctx.lineTo(toPX(D1),toPY(a*D1+b));ctx.stroke();
+    let ok=0;
+    gates[cur].pts.forEach(p=>{ const pred=(p[1]>a*p[0]+b)?1:0, good=(pred===p[2]); if(good)ok++;
+      ctx.beginPath();ctx.arc(toPX(p[0]),toPY(p[1]),13,0,7);
+      if(p[2]===1){ctx.fillStyle='#1b2536';ctx.fill();} else {ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#1b2536';ctx.lineWidth=2.5;ctx.stroke();}
+      if(!good){ctx.strokeStyle='#e2683b';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(toPX(p[0]),toPY(p[1]),19,0,7);ctx.stroke();}
+    });
+    document.getElementById('gateAcc').textContent=ok+' / 4';
+    const msg=document.getElementById('gateMsg');
+    if(cur==='XOR'){ msg.innerHTML= ok===3?'3개까지! <b style="color:#e2683b">하지만 하나는 늘 틀려요…</b> 🤔':'<b>'+ok+'/4</b> — 선을 이리저리 돌려보세요.'; }
+    else { msg.innerHTML= ok>=4?'🎉 <b style="color:#12a594">정답! 선 하나로 완벽히 나뉘었어요.</b>':'<b>'+ok+'/4</b> — ●와 ○를 나누도록 선을 조절!'; }
+  }
+  function setGate(g){
+    cur=g;
+    document.querySelectorAll('.gate-tab').forEach(t=>t.classList.toggle('gate-on',t.dataset.g===g));
+    document.getElementById('gateDesc').innerHTML=gates[g].desc;
+    document.getElementById('gateTable').innerHTML=table(g);
+    const w=document.getElementById('gateAnsWrap');
+    w.innerHTML = gates[g].ans ? '' : '<span class="note" style="color:#b5721a;font-weight:700">※ XOR은 직선 하나짜리 정답이 없어요. 왜 그런지 고민해 보세요!</span>';
+    if(iv)clearInterval(iv); aS.value=0; bS.value=0.5; draw();
+  }
+  function anim(ta,tb){ if(iv)clearInterval(iv); let a=+aS.value,b=+bS.value;
+    iv=setInterval(()=>{ a+=(ta-a)*0.2; b+=(tb-b)*0.2; aS.value=a.toFixed(2); bS.value=b.toFixed(2); draw();
+      if(Math.abs(a-ta)<0.03&&Math.abs(b-tb)<0.03){ aS.value=ta; bS.value=tb; draw(); clearInterval(iv); } },55); }
+  aS.addEventListener('input',()=>{if(iv)clearInterval(iv);draw();});
+  bS.addEventListener('input',()=>{if(iv)clearInterval(iv);draw();});
+  document.querySelectorAll('.gate-tab').forEach(t=>t.onclick=()=>setGate(t.dataset.g));
+  setGate('AND');
+})();
+/* ===== 탭 전환 ===== */
+(function(){
+  const links=[...document.querySelectorAll('.navlinks a[data-tab]')];
+  const panels=[...document.querySelectorAll('header[data-tab],section[data-tab]')];
+  function show(name){
+    panels.forEach(el=>{ el.style.display = (el.getAttribute('data-tab')===name)?'block':'none'; });
+    links.forEach(a=>a.classList.toggle('tab-active', a.getAttribute('data-tab')===name));
+    window.scrollTo({top:0});
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); show(a.getAttribute('data-tab')); }));
+  show('intro');
+})();
+/* ===== L3 · 신경망 깊이 ===== */
+(function(){
+  const cv=document.getElementById('mlpCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const sl=document.getElementById('mlpL');
+  function draw(){
+    const L=+sl.value; document.getElementById('mlpLv').textContent=L;
+    const counts=[2].concat(Array(L).fill(4)).concat([1]);
+    const cols=counts.length, padx=60, gapx=(W-2*padx)/(cols-1);
+    const xs=counts.map((_,i)=>padx+i*gapx);
+    const nodePos=counts.map((n,ci)=>{const arr=[];const gy=44;const top=H/2-(n-1)*gy/2;
+      for(let i=0;i<n;i++)arr.push({x:xs[ci],y:top+i*gy});return arr;});
+    ctx.clearRect(0,0,W,H);
+    // edges
+    ctx.strokeStyle='#dbe2ef';ctx.lineWidth=1.4;
+    for(let c=0;c<cols-1;c++)nodePos[c].forEach(a=>nodePos[c+1].forEach(b=>{ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}));
+    // nodes
+    nodePos.forEach((layer,ci)=>{const col= ci===0?'#3b6ef5': ci===cols-1?'#f39a2b':'#12a594';
+      layer.forEach(nd=>{ctx.beginPath();ctx.arc(nd.x,nd.y,13,0,7);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();});});
+    // layer labels
+    ctx.fillStyle='#8a94a6';ctx.font='700 11px sans-serif';ctx.textAlign='center';
+    counts.forEach((n,ci)=>{let lab= ci===0?'입력층': ci===cols-1?'출력층':('은닉층'+ci); ctx.fillText(lab,xs[ci],H-10);});
+    const msg=document.getElementById('mlpMsg');
+    const t=['은닉층 0개 = <b>단층 퍼셉트론</b>. 직선 하나만 그어서 <b style="color:#e2683b">XOR은 못 풀어요.</b>',
+             '은닉층 1개 = <b style="color:#12a594">다층 퍼셉트론!</b> 선을 조합해 <b>XOR도 풀어요.</b>',
+             '은닉층 2개 — 더 복잡한 <b>곡선 경계</b>도 그릴 수 있어요.',
+             '은닉층 3개 이상 = <b style="color:#12a594">깊은 신경망(딥러닝)!</b> 뒤섞인 데이터도 척척 분류해요.'];
+    msg.innerHTML=t[L];
+  }
+  sl.addEventListener('input',draw); draw();
+})();
+/* ===== L3 · KNN 체험 ===== */
+(function(){
+  const cv=document.getElementById('knnCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=36;
+  const toPX=x=>pad+x*(W-2*pad)/10, toPY=y=>H-pad-y*(H-2*pad)/10;
+  const vips=[[7,8],[8,7],[9,8],[7,9],[8,9],[9,6.5],[6.5,7.5],[8.5,8.5]];
+  const news=[[2,3],[3,2],[1,2],[2,1.5],[3,3],[1.5,3.5],[2.5,2],[3.5,1.5]];
+  const pts=vips.map(p=>({x:p[0],y:p[1],c:'vip'})).concat(news.map(p=>({x:p[0],y:p[1],c:'new'})));
+  let q={x:5,y:5};
+  const kS=document.getElementById('knnK');
+  function draw(){
+    const K=+kS.value; document.getElementById('knnKv').textContent=K;
+    const near=pts.map(p=>({p:p,d:Math.hypot(p.x-q.x,p.y-q.y)})).sort((a,b)=>a.d-b.d).slice(0,K);
+    const vip=near.filter(o=>o.p.c==='vip').length, nw=K-vip, pred=vip>nw?'vip':'new';
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#eef2fb';ctx.lineWidth=1;
+    for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(toPX(i),toPY(0));ctx.lineTo(toPX(i),toPY(10));ctx.stroke();ctx.beginPath();ctx.moveTo(toPX(0),toPY(i));ctx.lineTo(toPX(10),toPY(i));ctx.stroke();}
+    ctx.fillStyle='#8a94a6';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('구매액 →',W/2,H-10);
+    ctx.save();ctx.translate(13,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('방문 빈도 →',0,0);ctx.restore();
+    near.forEach(o=>{ctx.strokeStyle='rgba(18,165,148,.55)';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(toPX(q.x),toPY(q.y));ctx.lineTo(toPX(o.p.x),toPY(o.p.y));ctx.stroke();ctx.setLineDash([]);});
+    pts.forEach(p=>{const isN=near.some(o=>o.p===p);
+      if(isN){ctx.strokeStyle='#12a594';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(toPX(p.x),toPY(p.y),15,0,7);ctx.stroke();}
+      ctx.font='17px serif';ctx.textAlign='center';ctx.fillText(p.c==='vip'?'💎':'🌱',toPX(p.x),toPY(p.y)+6);});
+    ctx.fillStyle='#1b2536';ctx.beginPath();ctx.arc(toPX(q.x),toPY(q.y),13,0,7);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='800 14px sans-serif';ctx.textAlign='center';ctx.fillText('?',toPX(q.x),toPY(q.y)+5);
+    document.getElementById('knnPred').textContent = pred==='vip'?'💎 단골':'🌱 뜨내기';
+    document.getElementById('knnVote').innerHTML='가장 가까운 <b>'+K+'명</b> 중 💎 '+vip+' : 🌱 '+nw+' → 다수결 <b style="color:#12a594">'+(pred==='vip'?'단골':'뜨내기')+'</b>';
+  }
+  cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),sx=cv.width/r.width,sy=cv.height/r.height;
+    const px=(e.clientX-r.left)*sx,py=(e.clientY-r.top)*sy;
+    const x=(px-pad)/((W-2*pad)/10),y=(H-pad-py)/((H-2*pad)/10);
+    if(x>=0&&x<=10&&y>=0&&y<=10){q={x:x,y:y};draw();}});
+  kS.addEventListener('input',draw); draw();
+})();
+/* ===== L3 · 베이즈: 고객 100명 ===== */
+(function(){
+  const grid=document.getElementById('bzGrid'); if(!grid) return;
+  const cells=[]; for(let i=0;i<100;i++){const d=document.createElement('div');d.className='bzc';grid.appendChild(d);cells.push(d);}
+  const sBuy=document.getElementById('bzBuy'),s1=document.getElementById('bzB1'),s0=document.getElementById('bzB0');
+  const fbtn=document.getElementById('bzFilter'); let filt=false;
+  function up(){
+    const nBuy=+sBuy.value, p1=+s1.value/100, p0=+s0.value/100, nNon=100-nBuy;
+    const buyCart=Math.round(nBuy*p1), nonCart=Math.round(nNon*p0);
+    document.getElementById('bzBuyV').textContent=nBuy+'명';
+    document.getElementById('bzB1v').textContent=(+s1.value)+'%';
+    document.getElementById('bzB0v').textContent=(+s0.value)+'%';
+    const totalCart=buyCart+nonCart, post= totalCart>0 ? buyCart/totalCart : 0;
+    for(let i=0;i<100;i++){ const isBuy=i<nBuy, isCart= isBuy?(i<buyCart):((i-nBuy)<nonCart), c=cells[i];
+      c.textContent=isCart?'🛒':''; c.style.background=isBuy?'#c9f2e5':'#eef1f5';
+      c.style.outline=isCart?'2px solid #12a594':'none'; c.style.opacity=(filt&&!isCart)?0.12:1; }
+    document.getElementById('bzPost').textContent=(post*100).toFixed(0)+'%';
+    document.getElementById('bzCount').innerHTML='장바구니에 담은 <b>'+totalCart+'명</b> 중 실제 구매자(초록) <b style="color:#12a594">'+buyCart+'명</b>, 구경만 한 사람 '+nonCart+'명';
+    document.getElementById('bzDec').innerHTML= post>=0.5 ? '<span style="color:#12a594">🎯 이 고객에겐 광고할 가치 충분!</span>' : '<span style="color:#e2683b">🤔 광고 효율이 낮아요 (구경만 많음)</span>';
+  }
+  fbtn.onclick=()=>{filt=!filt; fbtn.textContent=filt?'↩️ 전체 고객 보기':'🔍 장바구니 담은 고객만 보기'; up();};
+  [sBuy,s1,s0].forEach(x=>x.addEventListener('input',up)); up();
+})();
+/* ===== L3 · 거리 마케팅 4버튼 ===== */
+(function(){
+  const cv=document.getElementById('dmCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height, pad=48;
+  const P=[
+    [0.62,0.70],[0.68,0.66],[0.72,0.74],[0.66,0.80],[0.75,0.68],[0.70,0.60],[0.60,0.63],[0.78,0.77],
+    [0.45,0.48],[0.50,0.53],[0.42,0.44],[0.48,0.40],[0.54,0.47],[0.40,0.51],[0.56,0.56],
+    [0.24,0.28],[0.30,0.22],[0.18,0.34],[0.32,0.31],[0.26,0.20],[0.35,0.26],[0.20,0.40],
+    [0.55,0.30],[0.36,0.63],
+    [0.92,0.14],[0.09,0.90],[0.90,0.93]
+  ];
+  const SEED=1;
+  const sx=x=>pad+x*(W-2*pad), sy=y=>H-pad-y*(H-2*pad);
+  const dist=(a,b)=>Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]);
+  const nearestList=s=>P.map((_,i)=>i).filter(i=>i!==s).sort((a,b)=>dist(s,a)-dist(s,b));
+  let mode='reco';
+  function axes(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='#e3e8ef';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(pad,H-pad);ctx.lineTo(W-pad,H-pad);ctx.moveTo(pad,pad);ctx.lineTo(pad,H-pad);ctx.stroke();
+    ctx.fillStyle='#9aa4b2';ctx.font='12px sans-serif';ctx.textAlign='center';
+    ctx.fillText('실용 ← 가격 취향 → 프리미엄',W/2,H-16);
+    ctx.save();ctx.translate(16,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('저활동 ← 활동성 → 고활동',0,0);ctx.restore();
+  }
+  function dot(i,color,r,ring){const x=sx(P[i][0]),y=sy(P[i][1]);ctx.beginPath();ctx.arc(x,y,r||6,0,7);ctx.fillStyle=color;ctx.fill();if(ring){ctx.lineWidth=2.5;ctx.strokeStyle=ring;ctx.stroke();}}
+  function line(a,b,color,w){ctx.beginPath();ctx.moveTo(sx(P[a][0]),sy(P[a][1]));ctx.lineTo(sx(P[b][0]),sy(P[b][1]));ctx.strokeStyle=color;ctx.lineWidth=w||1.5;ctx.stroke();}
+  function label(i,txt,color){const x=sx(P[i][0]),y=sy(P[i][1]);ctx.fillStyle=color;ctx.font='bold 13px sans-serif';ctx.textAlign='left';ctx.fillText(txt,x+9,y-8);}
+  function draw(){
+    axes();
+    if(mode==='reco'){
+      const near=nearestList(SEED).slice(0,4);
+      P.forEach((_,i)=>{if(i!==SEED&&near.indexOf(i)<0)dot(i,'#cdd5df',5);});
+      near.forEach(i=>line(SEED,i,'rgba(18,165,148,.5)',1.8));
+      near.forEach(i=>dot(i,'#12a594',7,'#0c7a6c'));
+      dot(SEED,'#f5b301',9,'#c98c00');label(SEED,'⭐ 구매 고객','#c98c00');
+    } else if(mode==='assoc'){
+      let best=[0,1,9],seen={};
+      P.forEach((_,i)=>{const nn=nearestList(i)[0],d=dist(i,nn);if(d<best[2])best=[i,nn,d];
+        const k=[Math.min(i,nn),Math.max(i,nn)].join('-');if(!seen[k]){seen[k]=1;line(i,nn,'rgba(139,92,246,.28)',1.3);}});
+      P.forEach((_,i)=>dot(i,'#c9bff0',5));
+      line(best[0],best[1],'#8b5cf6',3.2);
+      dot(best[0],'#8b5cf6',8,'#5b34c9');dot(best[1],'#8b5cf6',8,'#5b34c9');label(best[0],'🔗 함께 삼','#5b34c9');
+    } else if(mode==='churn'){
+      let cx=0,cy=0;for(let i=0;i<8;i++){cx+=P[i][0];cy+=P[i][1];}cx/=8;cy/=8;
+      const R=0.30,ccx=sx(cx),ccy=sy(cy),rpx=R*(W-2*pad);
+      ctx.beginPath();ctx.arc(ccx,ccy,rpx,0,7);ctx.fillStyle='rgba(18,165,148,.08)';ctx.fill();
+      ctx.setLineDash([6,5]);ctx.strokeStyle='#12a594';ctx.lineWidth=1.6;ctx.stroke();ctx.setLineDash([]);
+      P.forEach((_,i)=>{const d=Math.hypot(P[i][0]-cx,P[i][1]-cy);if(d<=R)dot(i,'#12a594',6);else dot(i,'#f0954a',7,'#c96a1e');});
+      ctx.beginPath();ctx.arc(ccx,ccy,5,0,7);ctx.fillStyle='#0c7a6c';ctx.fill();
+      ctx.fillStyle='#0c7a6c';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('충성 고객 중심',ccx,ccy-rpx-8);
+    } else if(mode==='anom'){
+      const TH=0.22;
+      P.forEach((_,i)=>{const dmin=dist(i,nearestList(i)[0]);if(dmin>TH){dot(i,'#ef4444',8,'#b91c1c');label(i,'🚨 이상','#b91c1c');}else dot(i,'#cdd5df',5);});
+    }
+  }
+  const DESC={
+    reco:'👥 <b>끼리끼리 추천 (최근접 이웃)</b> — 제품을 산 ⭐ 고객과 <b>가장 가까운 이웃 4명</b>일수록 취향이 비슷해 살 확률이 높아요. 그 이웃에게 추천 광고를 보냅니다.',
+    assoc:'🔗 <b>연관 상품 추천</b> — 모든 점을 <b>가장 가까운 상대와 연결</b>하면 “함께 사는 관계망”이 보여요. 가장 굵은 보라색 선 = 거리가 가장 짧은 <b>최강 연관 조합</b>(A를 담으면 B를 추천).',
+    churn:'🎫 <b>이탈 위험 감지</b> — <b>충성 고객 중심</b>에서 거리가 멀어질수록(원 밖, 주황) 이탈 위험이 커져요. 이 고객들에게 할인 쿠폰을 보내 붙잡습니다.',
+    anom:'🚨 <b>이상 탐지</b> — <b>가장 가까운 이웃조차 너무 먼</b> 점(빨강)은 정상 무리에서 고립된 <b>이상치</b>. 핵·매크로·사기 계정을 이렇게 걸러냅니다.'
+  };
+  const btns=[...document.querySelectorAll('.dm-btn')];
+  function style(){btns.forEach(b=>{const on=b.dataset.dm===mode;b.style.background=on?'#12a594':'#fff';b.style.color=on?'#fff':'#12a594';b.style.border='1.6px solid #12a594';b.style.fontWeight='700';});}
+  btns.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.dm;document.getElementById('dmDesc').innerHTML=DESC[mode];style();draw();}));
+  style();draw();
+})();
+/* ===== L4 · 프로젝트 산점도 사분면 ===== */
+(function(){
+  const cv=document.getElementById('pjCv'); if(!cv) return;
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,pad=56;
+  const D=[
+    ['C001','디지털',5.6,5159,'삭감'],['C002','생활',8.17,4592,'증액'],['C003','패션',5.48,4235,'삭감'],
+    ['C004','음료',7.32,6098,'검토'],['C005','생활',7.72,5036,'증액'],['C006','패션',5.9,3583,'삭감'],
+    ['C007','디지털',8.46,5606,'증액'],['C008','음료',5.93,3933,'삭감'],['C009','생활',7.5,5455,'증액'],
+    ['C010','패션',7.09,3608,'검토'],['C011','디지털',6.8,4559,'검토'],['C012','음료',5.29,3514,'삭감'],
+    ['C013','생활',7.29,5714,'검토'],['C014','패션',8.16,6129,'증액'],['C015','디지털',4.44,3333,'삭감'],
+    ['C016','음료',6.25,4533,'검토'],['C017','생활',7.88,5769,'증액'],['C018','패션',5.59,3158,'삭감'],
+    ['C019','디지털',6.12,4667,'검토'],['C020','음료',8.57,5556,'증액'],['C021','생활',5.41,3750,'삭감'],
+    ['C022','패션',7.14,6000,'검토'],['C023','디지털',7.59,5227,'증액'],['C024','음료',5.58,4083,'삭감'],
+    ['C025','생활',6.15,5000,'검토']
+  ];
+  const CTRmin=4,CTRmax=9,CBmin=3000,CBmax=6300,mCTR=6.8,mCB=4667;
+  const sx=v=>pad+(v-CTRmin)/(CTRmax-CTRmin)*(W-2*pad);
+  const sy=v=>pad+(v-CBmin)/(CBmax-CBmin)*(H-2*pad);
+  const typeC={'디지털':'#3b6ef5','생활':'#12a594','패션':'#8b5cf6','음료':'#f39a2b'};
+  let mode='quad',hover=-1;
+  const quadColor=d=>{const hi=d[2]>=mCTR,cheap=d[3]<=mCB;if(hi&&cheap)return'#16a34a';if(!hi&&!cheap)return'#ef4444';return'#f59e0b';};
+  const aiColor=d=>d[4]==='증액'?'#16a34a':d[4]==='삭감'?'#ef4444':'#f59e0b';
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const mx=sx(mCTR),my=sy(mCB);
+    if(mode==='quad'){
+      ctx.fillStyle='rgba(22,163,74,.09)';ctx.fillRect(mx,pad,W-pad-mx,my-pad);
+      ctx.fillStyle='rgba(239,68,68,.09)';ctx.fillRect(pad,my,mx-pad,H-pad-my);
+      ctx.fillStyle='rgba(245,158,11,.06)';ctx.fillRect(pad,pad,mx-pad,my-pad);ctx.fillRect(mx,my,W-pad-mx,H-pad-my);
+      ctx.fillStyle='#16a34a';ctx.font='bold 12px sans-serif';ctx.textAlign='right';ctx.fillText('▲ 증액 1순위',W-pad-6,pad+16);
+      ctx.fillStyle='#ef4444';ctx.textAlign='left';ctx.fillText('▼ 삭감',pad+6,H-pad-8);
+    }
+    ctx.strokeStyle='#c9d0da';ctx.setLineDash([5,4]);ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(mx,pad);ctx.lineTo(mx,H-pad);ctx.moveTo(pad,my);ctx.lineTo(W-pad,my);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='#e3e8ef';ctx.beginPath();ctx.moveTo(pad,H-pad);ctx.lineTo(W-pad,H-pad);ctx.moveTo(pad,pad);ctx.lineTo(pad,H-pad);ctx.stroke();
+    ctx.fillStyle='#7a8595';ctx.font='12px sans-serif';ctx.textAlign='center';
+    ctx.fillText('가로 = 클릭률 (오른쪽일수록 많이 눌림)',W/2,H-18);
+    ctx.save();ctx.translate(18,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('세로 = 클릭당 비용 (위=저렴)',0,0);ctx.restore();
+    D.forEach((d,i)=>{const x=sx(d[2]),y=sy(d[3]);
+      const col=mode==='type'?typeC[d[1]]:mode==='ai'?aiColor(d):quadColor(d);
+      ctx.beginPath();ctx.arc(x,y,i===hover?9:6,0,7);ctx.fillStyle=col;ctx.fill();
+      if(i===hover){ctx.lineWidth=2.5;ctx.strokeStyle='#333';ctx.stroke();}});
+    if(hover>=0){const d=D[hover],x=sx(d[2]),y=sy(d[3]);
+      const t=d[0]+' · '+d[1]+'  CTR '+d[2]+'%  클릭당 '+d[3].toLocaleString()+'원  · AI:'+d[4];
+      ctx.font='12px sans-serif';const w=ctx.measureText(t).width+16;
+      let tx=x+12,ty=y-12;if(tx+w>W)tx=x-12-w;if(ty<pad+6)ty=y+30;
+      ctx.fillStyle='rgba(20,24,33,.92)';ctx.fillRect(tx,ty-16,w,22);
+      ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText(t,tx+8,ty);}
+  }
+  cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect(),rx=cv.width/r.width,ry=cv.height/r.height;
+    const mxp=(e.clientX-r.left)*rx,myp=(e.clientY-r.top)*ry;let best=-1,bd=20*20;
+    D.forEach((d,i)=>{const dx=sx(d[2])-mxp,dy=sy(d[3])-myp,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=i;}});
+    if(best!==hover){hover=best;draw();}});
+  cv.addEventListener('mouseleave',()=>{if(hover!==-1){hover=-1;draw();}});
+  const DESC={
+    quad:'🎯 <b>4구역 판정</b> — 가로는 <b>클릭률</b>(오른쪽=많이 눌림), 세로는 <b>클릭당 비용</b>(위=저렴). <b>오른쪽 위(초록)</b>는 많이 눌리고 값도 싸니 <b>예산 증액</b>, <b>왼쪽 아래(빨강)</b>는 안 눌리고 비싸니 <b>삭감</b>, 나머지는 <b>검토</b>! 점에 마우스를 올려 캠페인을 확인하세요.',
+    ai:'🤖 <b>AI(클릭률만)의 판정</b> — AI는 세로축(클릭당 비용)을 <b>보지 않아요</b>. 그래서 초록(증액)인데도 <b>아래쪽(비싼)</b>에 있는 점이 보이죠? 클릭률은 높지만 클릭당 비용이 비싼 캠페인 — <b>사람이 다시 봐야 할 지점</b>입니다.',
+    type:'🏷️ <b>제품유형별 색</b> — 같은 제품군끼리 어디에 모이나요? 음료/식품은 클릭률은 높은데 비용도 비싼 편, 패션잡화는 저렴한 편. 제품군마다 <b>다른 전략</b>이 필요하다는 뜻이에요.'
+  };
+  const btns=[...document.querySelectorAll('.pj-btn')];
+  function style(){btns.forEach(b=>{const on=b.dataset.pj===mode;b.style.background=on?'#8b5cf6':'#fff';b.style.color=on?'#fff':'#8b5cf6';b.style.border='1.6px solid #8b5cf6';b.style.fontWeight='700';});}
+  btns.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.pj;document.getElementById('pjDesc').innerHTML=DESC[mode];style();draw();}));
+  style();draw();
+})();
+/* ===== 프롬프트 복사 ===== */
+(function(){
+  document.querySelectorAll('.prompt .pcopy').forEach(btn=>btn.addEventListener('click',function(){
+    const t=this.parentElement.querySelector('.ptext').textContent;
+    if(navigator.clipboard) navigator.clipboard.writeText(t);
+    const o=this.textContent; this.textContent='복사됨!'; const self=this; setTimeout(()=>self.textContent=o,1200);
+  }));
+})();
+</script>
+</body>
+</html>
